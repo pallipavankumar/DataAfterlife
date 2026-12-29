@@ -1,0 +1,62 @@
+name: dataafterlife
+
+x-postgres: &postgres
+  image: postgres:17-alpine
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+    interval: 3s
+    timeout: 3s
+    retries: 30
+  networks: [dataafterlife]
+
+services:
+  order-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: da_order
+      POSTGRES_DB: dataafterlife_order
+      POSTGRES_PASSWORD: "${ORDER_DB_PASSWORD:?Generate .env with scripts/setup.ps1}"
+    ports:
+      - "127.0.0.1:${ORDER_DB_PORT:-55431}:5432"
+    volumes:
+      - order_data:/var/lib/postgresql/data
+  inventory-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: da_inventory
+      POSTGRES_DB: dataafterlife_inventory
+      POSTGRES_PASSWORD: "${INVENTORY_DB_PASSWORD:?Generate .env with scripts/setup.ps1}"
+    ports:
+      - "127.0.0.1:${INVENTORY_DB_PORT:-55432}:5432"
+    volumes:
+      - inventory_data:/var/lib/postgresql/data
+  payment-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: da_payment
+      POSTGRES_DB: dataafterlife_payment
+      POSTGRES_PASSWORD: "${PAYMENT_DB_PASSWORD:?Generate .env with scripts/setup.ps1}"
+    ports:
+      - "127.0.0.1:${PAYMENT_DB_PORT:-55433}:5432"
+    volumes:
+      - payment_data:/var/lib/postgresql/data
+  control-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: da_control
+      POSTGRES_DB: dataafterlife_control
+      POSTGRES_PASSWORD: "${CONTROL_DB_PASSWORD:?Generate .env with scripts/setup.ps1}"
+    ports:
+      - "127.0.0.1:${CONTROL_DB_PORT:-55434}:5432"
+    volumes:
+      - control_data:/var/lib/postgresql/data
+
+networks:
+  dataafterlife:
+    driver: bridge
+volumes:
+  order_data:
+  inventory_data:
+  payment_data:
+  control_data:

@@ -1,0 +1,1354 @@
+{
+  "F6": {
+    "alert": {
+      "deadline": "2026-01-01T10:01:00+00:00",
+      "exposure_minor": 249900,
+      "held": 1,
+      "incident_id": "example",
+      "issues": [
+        "Captured payment without confirmed order",
+        "Stock still on hold"
+      ],
+      "overdue": false,
+      "saga_id": "00000000-0000-0000-0000-000000000006",
+      "sku": "HEADSET-01",
+      "state": "WAITING"
+    },
+    "frames": [
+      {
+        "action": "CHECKOUT_RECEIVED",
+        "at": "2026-01-01T10:00:00+00:00",
+        "captured_minor": 0,
+        "command_id": null,
+        "detail": null,
+        "held": 0,
+        "order_state": null,
+        "outcome": "RECEIVED",
+        "payment_state": null,
+        "refunded_minor": 0,
+        "reservation_state": null,
+        "service": "control"
+      },
+      {
+        "action": "CREATE_ORDER",
+        "at": "2026-01-01T10:00:01+00:00",
+        "captured_minor": 0,
+        "command_id": "06a61ae9-ad1e-52de-bcc8-e7423e837078",
+        "detail": null,
+        "held": 0,
+        "order_state": "PENDING",
+        "outcome": "APPLIED",
+        "payment_state": null,
+        "refunded_minor": 0,
+        "reservation_state": null,
+        "service": "order"
+      },
+      {
+        "action": "RESERVE_STOCK",
+        "at": "2026-01-01T10:00:02+00:00",
+        "captured_minor": 0,
+        "command_id": "7ed0ce31-2cac-59ac-a4ab-6d44589d1517",
+        "detail": null,
+        "held": 1,
+        "order_state": "PENDING",
+        "outcome": "APPLIED",
+        "payment_state": null,
+        "refunded_minor": 0,
+        "reservation_state": "HELD",
+        "service": "inventory"
+      },
+      {
+        "action": "CAPTURE_PAYMENT",
+        "at": "2026-01-01T10:00:03+00:00",
+        "captured_minor": 249900,
+        "command_id": "e482cc4f-4a02-5a6e-a58d-54c0e5dac028",
+        "detail": null,
+        "held": 1,
+        "order_state": "PENDING",
+        "outcome": "APPLIED",
+        "payment_state": "CAPTURED",
+        "refunded_minor": 0,
+        "reservation_state": "HELD",
+        "service": "payment"
+      },
+      {
+        "action": "CONFIRM_ORDER",
+        "at": "2026-01-01T10:00:04+00:00",
+        "captured_minor": 249900,
+        "command_id": null,
+        "detail": "POLICY_REJECTED",
+        "held": 1,
+        "order_state": "PENDING",
+        "outcome": "FAILED",
+        "payment_state": "CAPTURED",
+        "refunded_minor": 0,
+        "reservation_state": "HELD",
+        "service": "control"
+      },
+      {
+        "action": "REFUND_PAYMENT",
+        "at": "2026-01-01T10:00:05+00:00",
+        "captured_minor": 249900,
+        "command_id": "REFUND_PAYMENT",
+        "detail": null,
+        "held": 1,
+        "order_state": "PENDING",
+        "outcome": "APPLIED",
+        "payment_state": "REFUNDED",
+        "refunded_minor": 249900,
+        "reservation_state": "HELD",
+        "service": "payment"
+      },
+      {
+        "action": "RELEASE_STOCK",
+        "at": "2026-01-01T10:00:06+00:00",
+        "captured_minor": 249900,
+        "command_id": "RELEASE_STOCK",
+        "detail": null,
+        "held": 0,
+        "order_state": "PENDING",
+        "outcome": "APPLIED",
+        "payment_state": "REFUNDED",
+        "refunded_minor": 249900,
+        "reservation_state": "RELEASED",
+        "service": "inventory"
+      },
+      {
+        "action": "CANCEL_ORDER",
+        "at": "2026-01-01T10:00:07+00:00",
+        "captured_minor": 249900,
+        "command_id": "CANCEL_ORDER",
+        "detail": null,
+        "held": 0,
+        "order_state": "CANCELLED",
+        "outcome": "APPLIED",
+        "payment_state": "REFUNDED",
+        "refunded_minor": 249900,
+        "reservation_state": "RELEASED",
+        "service": "order"
+      }
+    ],
+    "graph": {
+      "affected_count": 2,
+      "affected_fraction": 0.4,
+      "affected_record_refs": [
+        {
+          "evidence": "expected_identity_only",
+          "record_id": "00000000-0000-0000-0000-00000000000a",
+          "record_type": "order",
+          "service": "order"
+        },
+        {
+          "evidence": "expected_identity_only",
+          "record_id": "421ed964-f38f-5d92-85e5-47a7f9481e70",
+          "record_type": "reservation",
+          "service": "inventory",
+          "sku": "HEADSET-01"
+        }
+      ],
+      "affected_steps": [
+        "CONFIRM_ORDER",
+        "COMMIT_STOCK"
+      ],
+      "candidate_note": "Reverse completed steps are analysis only; they do not authorize compensation.",
+      "edges": [
+        {
+          "source": "CREATE_ORDER",
+          "target": "RESERVE_STOCK"
+        },
+        {
+          "source": "RESERVE_STOCK",
+          "target": "CAPTURE_PAYMENT"
+        },
+        {
+          "source": "CAPTURE_PAYMENT",
+          "target": "CONFIRM_ORDER"
+        },
+        {
+          "source": "CONFIRM_ORDER",
+          "target": "COMMIT_STOCK"
+        }
+      ],
+      "failed_step": "CONFIRM_ORDER",
+      "graph_version": "checkout-dag-v1",
+      "nodes": [
+        {
+          "affected": false,
+          "id": "CREATE_ORDER",
+          "record": {
+            "evidence": "step_acknowledged",
+            "record_id": "00000000-0000-0000-0000-00000000000a",
+            "record_type": "order",
+            "service": "order"
+          },
+          "service": "order",
+          "state": "SUCCEEDED"
+        },
+        {
+          "affected": false,
+          "id": "RESERVE_STOCK",
+          "record": {
+            "evidence": "step_acknowledged",
+            "record_id": "421ed964-f38f-5d92-85e5-47a7f9481e70",
+            "record_type": "reservation",
+            "service": "inventory",
+            "sku": "HEADSET-01"
+          },
+          "service": "inventory",
+          "state": "SUCCEEDED"
+        },
+        {
+          "affected": false,
+          "id": "CAPTURE_PAYMENT",
+          "record": {
+            "evidence": "step_acknowledged",
+            "record_id": "977dab7f-a424-55a5-8859-325517b29a92",
+            "record_type": "mock_payment",
+            "service": "payment"
+          },
+          "service": "payment",
+          "state": "SUCCEEDED"
+        },
+        {
+          "affected": true,
+          "id": "CONFIRM_ORDER",
+          "record": {
+            "evidence": "expected_identity_only",
+            "record_id": "00000000-0000-0000-0000-00000000000a",
+            "record_type": "order",
+            "service": "order"
+          },
+          "service": "order",
+          "state": "FAILED"
+        },
+        {
+          "affected": true,
+          "id": "COMMIT_STOCK",
+          "record": {
+            "evidence": "expected_identity_only",
+            "record_id": "421ed964-f38f-5d92-85e5-47a7f9481e70",
+            "record_type": "reservation",
+            "service": "inventory",
+            "sku": "HEADSET-01"
+          },
+          "service": "inventory",
+          "state": "PENDING"
+        }
+      ],
+      "reverse_completed_candidates": [
+        "CAPTURE_PAYMENT",
+        "RESERVE_STOCK",
+        "CREATE_ORDER"
+      ],
+      "scope": "reachable_descendants",
+      "topological_order": [
+        "CREATE_ORDER",
+        "RESERVE_STOCK",
+        "CAPTURE_PAYMENT",
+        "CONFIRM_ORDER",
+        "COMMIT_STOCK"
+      ],
+      "total_steps": 5
+    },
+    "variants": {
+      "baseline": {
+        "before": {
+          "captured_minor": 249900,
+          "net_payment_minor": 249900,
+          "order_state": "PENDING",
+          "payment_state": "CAPTURED",
+          "refunded_minor": 0,
+          "reservation_state": "HELD",
+          "stock": {
+            "available": 39,
+            "reserved": 1,
+            "sold": 0
+          }
+        },
+        "candidates": [
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "RESUME_FORWARD",
+            "reasons": [
+              "CONFIRM_ORDER: known permanent rejection."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [
+              "REFUND_PAYMENT",
+              "RELEASE_STOCK",
+              "CANCEL_ORDER",
+              "VERIFY_COMPENSATION"
+            ],
+            "estimated_ms": 870,
+            "plan_type": "COMPENSATE",
+            "reasons": [],
+            "result": {
+              "captured_minor": 249900,
+              "checks": {
+                "INV-01": true,
+                "INV-03": true,
+                "INV-04": true,
+                "INV-05": true
+              },
+              "net_payment_minor": 0,
+              "note": "Predicted copied-state outcome only; no live effect or terminal transition.",
+              "order_state": "CANCELLED",
+              "payment_state": "REFUNDED",
+              "projected_state": "COMPENSATED",
+              "refunded_minor": 249900,
+              "reservation_state": "RELEASED",
+              "stock": {
+                "available": 40,
+                "initial_total": 40,
+                "reserved": 0,
+                "sold": 0
+              },
+              "verification": "PROJECTED_PASS",
+              "violated_invariants": []
+            },
+            "score": 0.37545,
+            "source": "mixed_or_default",
+            "status": "ELIGIBLE"
+          },
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "RECONCILE_ONLY",
+            "reasons": [
+              "Read-only reconciliation cannot complete missing effects."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [
+              "WAIT_AND_RECHECK"
+            ],
+            "estimated_ms": null,
+            "plan_type": "WAIT_AND_RECHECK",
+            "reasons": [
+              "There is an eligible terminal projection.",
+              "No transient uncertainty justifies another wait."
+            ],
+            "result": {
+              "projected_state": "WAITING",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [
+              "REQUEST_MANUAL_REVIEW"
+            ],
+            "estimated_ms": null,
+            "plan_type": "MANUAL_REQUIRED",
+            "reasons": [
+              "A safe terminal projection or bounded recheck is available."
+            ],
+            "result": {
+              "projected_state": "MANUAL_REQUIRED",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          }
+        ],
+        "scenario": "baseline",
+        "selected": "COMPENSATE",
+        "stable": true,
+        "unavailable": []
+      },
+      "deadline": {
+        "before": {
+          "captured_minor": 249900,
+          "net_payment_minor": 249900,
+          "order_state": "PENDING",
+          "payment_state": "CAPTURED",
+          "refunded_minor": 0,
+          "reservation_state": "HELD",
+          "stock": {
+            "available": 39,
+            "reserved": 1,
+            "sold": 0
+          }
+        },
+        "candidates": [
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "RESUME_FORWARD",
+            "reasons": [
+              "Recovery deadline expired; manual review is required.",
+              "CONFIRM_ORDER: known permanent rejection."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "COMPENSATE",
+            "reasons": [
+              "Recovery deadline expired; manual review is required."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "RECONCILE_ONLY",
+            "reasons": [
+              "Read-only reconciliation cannot complete missing effects."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [
+              "WAIT_AND_RECHECK"
+            ],
+            "estimated_ms": null,
+            "plan_type": "WAIT_AND_RECHECK",
+            "reasons": [
+              "No transient uncertainty justifies another wait.",
+              "Bounded rechecks or deadline exhausted."
+            ],
+            "result": {
+              "projected_state": "WAITING",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [
+              "REQUEST_MANUAL_REVIEW"
+            ],
+            "estimated_ms": 120,
+            "plan_type": "MANUAL_REQUIRED",
+            "reasons": [],
+            "result": {
+              "projected_state": "MANUAL_REQUIRED",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": 0.4992,
+            "source": "mixed_or_default",
+            "status": "ELIGIBLE"
+          }
+        ],
+        "scenario": "deadline",
+        "selected": "MANUAL_REQUIRED",
+        "stable": true,
+        "unavailable": []
+      },
+      "no_compensation": {
+        "before": {
+          "captured_minor": 249900,
+          "net_payment_minor": 249900,
+          "order_state": "PENDING",
+          "payment_state": "CAPTURED",
+          "refunded_minor": 0,
+          "reservation_state": "HELD",
+          "stock": {
+            "available": 39,
+            "reserved": 1,
+            "sold": 0
+          }
+        },
+        "candidates": [
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "RESUME_FORWARD",
+            "reasons": [
+              "CONFIRM_ORDER: known permanent rejection."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "COMPENSATE",
+            "reasons": [
+              "Active policy does not allow compensation."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "RECONCILE_ONLY",
+            "reasons": [
+              "Read-only reconciliation cannot complete missing effects."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [
+              "WAIT_AND_RECHECK"
+            ],
+            "estimated_ms": null,
+            "plan_type": "WAIT_AND_RECHECK",
+            "reasons": [
+              "No transient uncertainty justifies another wait."
+            ],
+            "result": {
+              "projected_state": "WAITING",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [
+              "REQUEST_MANUAL_REVIEW"
+            ],
+            "estimated_ms": 120,
+            "plan_type": "MANUAL_REQUIRED",
+            "reasons": [],
+            "result": {
+              "projected_state": "MANUAL_REQUIRED",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": 0.4992,
+            "source": "mixed_or_default",
+            "status": "ELIGIBLE"
+          }
+        ],
+        "scenario": "no_compensation",
+        "selected": "MANUAL_REQUIRED",
+        "stable": true,
+        "unavailable": []
+      },
+      "payment_offline": {
+        "before": {
+          "captured_minor": 249900,
+          "net_payment_minor": 249900,
+          "order_state": "PENDING",
+          "payment_state": "CAPTURED",
+          "refunded_minor": 0,
+          "reservation_state": "HELD",
+          "stock": {
+            "available": 39,
+            "reserved": 1,
+            "sold": 0
+          }
+        },
+        "candidates": [
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "RESUME_FORWARD",
+            "reasons": [
+              "Unreachable stores: payment",
+              "CAPTURE_PAYMENT: receipt read unavailable.",
+              "CONFIRM_ORDER: known permanent rejection."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "COMPENSATE",
+            "reasons": [
+              "Unreachable stores: payment",
+              "CAPTURE_PAYMENT: receipt read unavailable."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "RECONCILE_ONLY",
+            "reasons": [
+              "Unreachable stores: payment",
+              "CAPTURE_PAYMENT: receipt read unavailable.",
+              "Read-only reconciliation cannot complete missing effects."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [
+              "WAIT_AND_RECHECK"
+            ],
+            "estimated_ms": 1120,
+            "plan_type": "WAIT_AND_RECHECK",
+            "reasons": [],
+            "result": {
+              "projected_state": "WAITING",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": 0.1842,
+            "source": "mixed_or_default",
+            "status": "ELIGIBLE"
+          },
+          {
+            "actions": [
+              "REQUEST_MANUAL_REVIEW"
+            ],
+            "estimated_ms": null,
+            "plan_type": "MANUAL_REQUIRED",
+            "reasons": [
+              "A safe terminal projection or bounded recheck is available."
+            ],
+            "result": {
+              "projected_state": "MANUAL_REQUIRED",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          }
+        ],
+        "scenario": "payment_offline",
+        "selected": "WAIT_AND_RECHECK",
+        "stable": true,
+        "unavailable": []
+      }
+    }
+  },
+  "F2": {
+    "alert": {
+      "deadline": "2026-01-01T10:01:00+00:00",
+      "exposure_minor": 249900,
+      "held": 1,
+      "incident_id": "example",
+      "issues": [
+        "Captured payment without confirmed order",
+        "Stock still on hold"
+      ],
+      "overdue": false,
+      "saga_id": "00000000-0000-0000-0000-000000000002",
+      "sku": "HEADSET-01",
+      "state": "WAITING"
+    },
+    "frames": [
+      {
+        "action": "CHECKOUT_RECEIVED",
+        "at": "2026-01-01T10:00:00+00:00",
+        "captured_minor": 0,
+        "command_id": null,
+        "detail": null,
+        "held": 0,
+        "order_state": null,
+        "outcome": "RECEIVED",
+        "payment_state": null,
+        "refunded_minor": 0,
+        "reservation_state": null,
+        "service": "control"
+      },
+      {
+        "action": "CREATE_ORDER",
+        "at": "2026-01-01T10:00:01+00:00",
+        "captured_minor": 0,
+        "command_id": "07c8c111-3e21-5f9d-9b0d-1ad59a384811",
+        "detail": null,
+        "held": 0,
+        "order_state": "PENDING",
+        "outcome": "APPLIED",
+        "payment_state": null,
+        "refunded_minor": 0,
+        "reservation_state": null,
+        "service": "order"
+      },
+      {
+        "action": "RESERVE_STOCK",
+        "at": "2026-01-01T10:00:02+00:00",
+        "captured_minor": 0,
+        "command_id": "38bb869f-b96c-57ad-8c0c-d6a836eb8f75",
+        "detail": null,
+        "held": 1,
+        "order_state": "PENDING",
+        "outcome": "APPLIED",
+        "payment_state": null,
+        "refunded_minor": 0,
+        "reservation_state": "HELD",
+        "service": "inventory"
+      },
+      {
+        "action": "CAPTURE_PAYMENT",
+        "at": "2026-01-01T10:00:03+00:00",
+        "captured_minor": 249900,
+        "command_id": "ae84405c-b88c-51d9-a174-33cc49785568",
+        "detail": null,
+        "held": 1,
+        "order_state": "PENDING",
+        "outcome": "APPLIED",
+        "payment_state": "CAPTURED",
+        "refunded_minor": 0,
+        "reservation_state": "HELD",
+        "service": "payment"
+      },
+      {
+        "action": "CAPTURE_PAYMENT",
+        "at": "2026-01-01T10:00:04+00:00",
+        "captured_minor": 249900,
+        "command_id": null,
+        "detail": "ACKNOWLEDGEMENT_LOST",
+        "held": 1,
+        "order_state": "PENDING",
+        "outcome": "UNKNOWN",
+        "payment_state": "CAPTURED",
+        "refunded_minor": 0,
+        "reservation_state": "HELD",
+        "service": "control"
+      },
+      {
+        "action": "RECONCILED_APPLIED",
+        "at": "2026-01-01T10:00:05+00:00",
+        "captured_minor": 249900,
+        "command_id": null,
+        "detail": "CAPTURE_PAYMENT",
+        "held": 1,
+        "order_state": "PENDING",
+        "outcome": "SUCCEEDED",
+        "payment_state": "CAPTURED",
+        "refunded_minor": 0,
+        "reservation_state": "HELD",
+        "service": "control"
+      },
+      {
+        "action": "CONFIRM_ORDER",
+        "at": "2026-01-01T10:00:06+00:00",
+        "captured_minor": 249900,
+        "command_id": "04c2623f-5b66-5e4b-9d3c-e0477537022d",
+        "detail": null,
+        "held": 1,
+        "order_state": "CONFIRMED",
+        "outcome": "APPLIED",
+        "payment_state": "CAPTURED",
+        "refunded_minor": 0,
+        "reservation_state": "HELD",
+        "service": "order"
+      },
+      {
+        "action": "COMMIT_STOCK",
+        "at": "2026-01-01T10:00:07+00:00",
+        "captured_minor": 249900,
+        "command_id": "013229ba-f2cb-5a40-9b5e-b8d177a0d540",
+        "detail": null,
+        "held": 0,
+        "order_state": "CONFIRMED",
+        "outcome": "APPLIED",
+        "payment_state": "CAPTURED",
+        "refunded_minor": 0,
+        "reservation_state": "COMMITTED",
+        "service": "inventory"
+      }
+    ],
+    "graph": {
+      "affected_count": 3,
+      "affected_fraction": 0.6,
+      "affected_record_refs": [
+        {
+          "evidence": "expected_identity_only",
+          "record_id": "3a0485f1-327b-5794-8d8f-a09d2027935d",
+          "record_type": "mock_payment",
+          "service": "payment"
+        },
+        {
+          "evidence": "expected_identity_only",
+          "record_id": "00000000-0000-0000-0000-00000000000a",
+          "record_type": "order",
+          "service": "order"
+        },
+        {
+          "evidence": "expected_identity_only",
+          "record_id": "26736e30-1d46-5191-a7db-8f60329eec00",
+          "record_type": "reservation",
+          "service": "inventory",
+          "sku": "HEADSET-01"
+        }
+      ],
+      "affected_steps": [
+        "CAPTURE_PAYMENT",
+        "CONFIRM_ORDER",
+        "COMMIT_STOCK"
+      ],
+      "candidate_note": "Reverse completed steps are analysis only; they do not authorize compensation.",
+      "edges": [
+        {
+          "source": "CREATE_ORDER",
+          "target": "RESERVE_STOCK"
+        },
+        {
+          "source": "RESERVE_STOCK",
+          "target": "CAPTURE_PAYMENT"
+        },
+        {
+          "source": "CAPTURE_PAYMENT",
+          "target": "CONFIRM_ORDER"
+        },
+        {
+          "source": "CONFIRM_ORDER",
+          "target": "COMMIT_STOCK"
+        }
+      ],
+      "failed_step": "CAPTURE_PAYMENT",
+      "graph_version": "checkout-dag-v1",
+      "nodes": [
+        {
+          "affected": false,
+          "id": "CREATE_ORDER",
+          "record": {
+            "evidence": "step_acknowledged",
+            "record_id": "00000000-0000-0000-0000-00000000000a",
+            "record_type": "order",
+            "service": "order"
+          },
+          "service": "order",
+          "state": "SUCCEEDED"
+        },
+        {
+          "affected": false,
+          "id": "RESERVE_STOCK",
+          "record": {
+            "evidence": "step_acknowledged",
+            "record_id": "26736e30-1d46-5191-a7db-8f60329eec00",
+            "record_type": "reservation",
+            "service": "inventory",
+            "sku": "HEADSET-01"
+          },
+          "service": "inventory",
+          "state": "SUCCEEDED"
+        },
+        {
+          "affected": true,
+          "id": "CAPTURE_PAYMENT",
+          "record": {
+            "evidence": "expected_identity_only",
+            "record_id": "3a0485f1-327b-5794-8d8f-a09d2027935d",
+            "record_type": "mock_payment",
+            "service": "payment"
+          },
+          "service": "payment",
+          "state": "UNKNOWN"
+        },
+        {
+          "affected": true,
+          "id": "CONFIRM_ORDER",
+          "record": {
+            "evidence": "expected_identity_only",
+            "record_id": "00000000-0000-0000-0000-00000000000a",
+            "record_type": "order",
+            "service": "order"
+          },
+          "service": "order",
+          "state": "PENDING"
+        },
+        {
+          "affected": true,
+          "id": "COMMIT_STOCK",
+          "record": {
+            "evidence": "expected_identity_only",
+            "record_id": "26736e30-1d46-5191-a7db-8f60329eec00",
+            "record_type": "reservation",
+            "service": "inventory",
+            "sku": "HEADSET-01"
+          },
+          "service": "inventory",
+          "state": "PENDING"
+        }
+      ],
+      "reverse_completed_candidates": [
+        "RESERVE_STOCK",
+        "CREATE_ORDER"
+      ],
+      "scope": "reachable_descendants",
+      "topological_order": [
+        "CREATE_ORDER",
+        "RESERVE_STOCK",
+        "CAPTURE_PAYMENT",
+        "CONFIRM_ORDER",
+        "COMMIT_STOCK"
+      ],
+      "total_steps": 5
+    },
+    "variants": {
+      "baseline": {
+        "before": {
+          "captured_minor": 249900,
+          "net_payment_minor": 249900,
+          "order_state": "PENDING",
+          "payment_state": "CAPTURED",
+          "refunded_minor": 0,
+          "reservation_state": "HELD",
+          "stock": {
+            "available": 39,
+            "reserved": 1,
+            "sold": 0
+          }
+        },
+        "candidates": [
+          {
+            "actions": [
+              "RECONCILE_RECEIPT",
+              "CONFIRM_ORDER",
+              "COMMIT_STOCK",
+              "VERIFY_CHECKOUT"
+            ],
+            "estimated_ms": 740,
+            "plan_type": "RESUME_FORWARD",
+            "reasons": [],
+            "result": {
+              "captured_minor": 249900,
+              "checks": {
+                "INV-01": true,
+                "INV-02": true,
+                "INV-04": true,
+                "INV-05": true
+              },
+              "net_payment_minor": 249900,
+              "note": "Predicted copied-state outcome only; no live effect or terminal transition.",
+              "order_state": "CONFIRMED",
+              "payment_state": "CAPTURED",
+              "projected_state": "COMPLETED",
+              "refunded_minor": 0,
+              "reservation_state": "COMMITTED",
+              "stock": {
+                "available": 39,
+                "initial_total": 40,
+                "reserved": 0,
+                "sold": 1
+              },
+              "verification": "PROJECTED_PASS",
+              "violated_invariants": []
+            },
+            "score": 0.2359,
+            "source": "mixed_or_default",
+            "status": "ELIGIBLE"
+          },
+          {
+            "actions": [
+              "RECONCILE_RECEIPT",
+              "REFUND_PAYMENT",
+              "RELEASE_STOCK",
+              "CANCEL_ORDER",
+              "VERIFY_COMPENSATION"
+            ],
+            "estimated_ms": 990,
+            "plan_type": "COMPENSATE",
+            "reasons": [],
+            "result": {
+              "captured_minor": 249900,
+              "checks": {
+                "INV-01": true,
+                "INV-03": true,
+                "INV-04": true,
+                "INV-05": true
+              },
+              "net_payment_minor": 0,
+              "note": "Predicted copied-state outcome only; no live effect or terminal transition.",
+              "order_state": "CANCELLED",
+              "payment_state": "REFUNDED",
+              "projected_state": "COMPENSATED",
+              "refunded_minor": 249900,
+              "reservation_state": "RELEASED",
+              "stock": {
+                "available": 40,
+                "initial_total": 40,
+                "reserved": 0,
+                "sold": 0
+              },
+              "verification": "PROJECTED_PASS",
+              "violated_invariants": []
+            },
+            "score": 0.39465,
+            "source": "mixed_or_default",
+            "status": "ELIGIBLE"
+          },
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "RECONCILE_ONLY",
+            "reasons": [
+              "Read-only reconciliation cannot complete missing effects."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [
+              "WAIT_AND_RECHECK"
+            ],
+            "estimated_ms": null,
+            "plan_type": "WAIT_AND_RECHECK",
+            "reasons": [
+              "There is an eligible terminal projection.",
+              "No transient uncertainty justifies another wait."
+            ],
+            "result": {
+              "projected_state": "WAITING",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [
+              "REQUEST_MANUAL_REVIEW"
+            ],
+            "estimated_ms": null,
+            "plan_type": "MANUAL_REQUIRED",
+            "reasons": [
+              "A safe terminal projection or bounded recheck is available."
+            ],
+            "result": {
+              "projected_state": "MANUAL_REQUIRED",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          }
+        ],
+        "scenario": "baseline",
+        "selected": "RESUME_FORWARD",
+        "stable": true,
+        "unavailable": []
+      },
+      "deadline": {
+        "before": {
+          "captured_minor": 249900,
+          "net_payment_minor": 249900,
+          "order_state": "PENDING",
+          "payment_state": "CAPTURED",
+          "refunded_minor": 0,
+          "reservation_state": "HELD",
+          "stock": {
+            "available": 39,
+            "reserved": 1,
+            "sold": 0
+          }
+        },
+        "candidates": [
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "RESUME_FORWARD",
+            "reasons": [
+              "Recovery deadline expired; manual review is required."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "COMPENSATE",
+            "reasons": [
+              "Recovery deadline expired; manual review is required."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "RECONCILE_ONLY",
+            "reasons": [
+              "Read-only reconciliation cannot complete missing effects."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [
+              "WAIT_AND_RECHECK"
+            ],
+            "estimated_ms": null,
+            "plan_type": "WAIT_AND_RECHECK",
+            "reasons": [
+              "No transient uncertainty justifies another wait.",
+              "Bounded rechecks or deadline exhausted."
+            ],
+            "result": {
+              "projected_state": "WAITING",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [
+              "REQUEST_MANUAL_REVIEW"
+            ],
+            "estimated_ms": 120,
+            "plan_type": "MANUAL_REQUIRED",
+            "reasons": [],
+            "result": {
+              "projected_state": "MANUAL_REQUIRED",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": 0.4992,
+            "source": "mixed_or_default",
+            "status": "ELIGIBLE"
+          }
+        ],
+        "scenario": "deadline",
+        "selected": "MANUAL_REQUIRED",
+        "stable": true,
+        "unavailable": []
+      },
+      "no_compensation": {
+        "before": {
+          "captured_minor": 249900,
+          "net_payment_minor": 249900,
+          "order_state": "PENDING",
+          "payment_state": "CAPTURED",
+          "refunded_minor": 0,
+          "reservation_state": "HELD",
+          "stock": {
+            "available": 39,
+            "reserved": 1,
+            "sold": 0
+          }
+        },
+        "candidates": [
+          {
+            "actions": [
+              "RECONCILE_RECEIPT",
+              "CONFIRM_ORDER",
+              "COMMIT_STOCK",
+              "VERIFY_CHECKOUT"
+            ],
+            "estimated_ms": 740,
+            "plan_type": "RESUME_FORWARD",
+            "reasons": [],
+            "result": {
+              "captured_minor": 249900,
+              "checks": {
+                "INV-01": true,
+                "INV-02": true,
+                "INV-04": true,
+                "INV-05": true
+              },
+              "net_payment_minor": 249900,
+              "note": "Predicted copied-state outcome only; no live effect or terminal transition.",
+              "order_state": "CONFIRMED",
+              "payment_state": "CAPTURED",
+              "projected_state": "COMPLETED",
+              "refunded_minor": 0,
+              "reservation_state": "COMMITTED",
+              "stock": {
+                "available": 39,
+                "initial_total": 40,
+                "reserved": 0,
+                "sold": 1
+              },
+              "verification": "PROJECTED_PASS",
+              "violated_invariants": []
+            },
+            "score": 0.2359,
+            "source": "mixed_or_default",
+            "status": "ELIGIBLE"
+          },
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "COMPENSATE",
+            "reasons": [
+              "Active policy does not allow compensation."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "RECONCILE_ONLY",
+            "reasons": [
+              "Read-only reconciliation cannot complete missing effects."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [
+              "WAIT_AND_RECHECK"
+            ],
+            "estimated_ms": null,
+            "plan_type": "WAIT_AND_RECHECK",
+            "reasons": [
+              "There is an eligible terminal projection.",
+              "No transient uncertainty justifies another wait."
+            ],
+            "result": {
+              "projected_state": "WAITING",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [
+              "REQUEST_MANUAL_REVIEW"
+            ],
+            "estimated_ms": null,
+            "plan_type": "MANUAL_REQUIRED",
+            "reasons": [
+              "A safe terminal projection or bounded recheck is available."
+            ],
+            "result": {
+              "projected_state": "MANUAL_REQUIRED",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          }
+        ],
+        "scenario": "no_compensation",
+        "selected": "RESUME_FORWARD",
+        "stable": true,
+        "unavailable": []
+      },
+      "payment_offline": {
+        "before": {
+          "captured_minor": 249900,
+          "net_payment_minor": 249900,
+          "order_state": "PENDING",
+          "payment_state": "CAPTURED",
+          "refunded_minor": 0,
+          "reservation_state": "HELD",
+          "stock": {
+            "available": 39,
+            "reserved": 1,
+            "sold": 0
+          }
+        },
+        "candidates": [
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "RESUME_FORWARD",
+            "reasons": [
+              "Unreachable stores: payment",
+              "CAPTURE_PAYMENT: receipt read unavailable."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "COMPENSATE",
+            "reasons": [
+              "Unreachable stores: payment",
+              "CAPTURE_PAYMENT: receipt read unavailable."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [],
+            "estimated_ms": null,
+            "plan_type": "RECONCILE_ONLY",
+            "reasons": [
+              "Unreachable stores: payment",
+              "CAPTURE_PAYMENT: receipt read unavailable.",
+              "Read-only reconciliation cannot complete missing effects."
+            ],
+            "result": {},
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          },
+          {
+            "actions": [
+              "WAIT_AND_RECHECK"
+            ],
+            "estimated_ms": 1120,
+            "plan_type": "WAIT_AND_RECHECK",
+            "reasons": [],
+            "result": {
+              "projected_state": "WAITING",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": 0.1842,
+            "source": "mixed_or_default",
+            "status": "ELIGIBLE"
+          },
+          {
+            "actions": [
+              "REQUEST_MANUAL_REVIEW"
+            ],
+            "estimated_ms": null,
+            "plan_type": "MANUAL_REQUIRED",
+            "reasons": [
+              "A safe terminal projection or bounded recheck is available."
+            ],
+            "result": {
+              "projected_state": "MANUAL_REQUIRED",
+              "verification": "NOT_TERMINAL"
+            },
+            "score": null,
+            "source": null,
+            "status": "REJECTED"
+          }
+        ],
+        "scenario": "payment_offline",
+        "selected": "WAIT_AND_RECHECK",
+        "stable": true,
+        "unavailable": []
+      }
+    }
+  }
+}

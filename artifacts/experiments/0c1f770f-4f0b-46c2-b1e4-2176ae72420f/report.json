@@ -1,0 +1,2347 @@
+{
+  "schema": "dataafterlife-benchmark-v1",
+  "source": "MEASURED_ISOLATED_POSTGRESQL",
+  "status": "COMPLETED",
+  "updated_at": "2026-12-22T14:01:58.587700+00:00",
+  "manifest": {
+    "experiment_id": "0c1f770f-4f0b-46c2-b1e4-2176ae72420f",
+    "started_at": "2026-12-22T14:01:33.935074+00:00",
+    "seed": 42,
+    "repeats": 1,
+    "strategies": [
+      "fixed_retry",
+      "fixed_saga",
+      "proposed"
+    ],
+    "scenarios": [
+      "F2",
+      "F6",
+      "F7",
+      "F8"
+    ],
+    "workload_hash": "1609c5580d6e1d4099f8097d08c51b5172e37d4fb3ce8c956f4c4da6b5fb6fff",
+    "workload": [
+      [
+        {
+          "case_id": "00-H0",
+          "repeat": 0,
+          "scenario": "H0",
+          "fault_count": 0,
+          "quantity": 1,
+          "price_minor": 249900,
+          "initial_stock": 20
+        },
+        {
+          "case_id": "00-F6",
+          "repeat": 0,
+          "scenario": "F6",
+          "fault_count": 1,
+          "quantity": 2,
+          "price_minor": 249900,
+          "initial_stock": 20
+        },
+        {
+          "case_id": "00-F7",
+          "repeat": 0,
+          "scenario": "F7",
+          "fault_count": 1,
+          "quantity": 3,
+          "price_minor": 5500000,
+          "initial_stock": 20
+        },
+        {
+          "case_id": "00-F2",
+          "repeat": 0,
+          "scenario": "F2",
+          "fault_count": 1,
+          "quantity": 2,
+          "price_minor": 1500000,
+          "initial_stock": 20
+        },
+        {
+          "case_id": "00-F8",
+          "repeat": 0,
+          "scenario": "F8",
+          "fault_count": 1,
+          "quantity": 2,
+          "price_minor": 249900,
+          "initial_stock": 20
+        }
+      ]
+    ],
+    "strategy_order": [
+      [
+        "proposed",
+        "fixed_retry",
+        "fixed_saga"
+      ]
+    ],
+    "policy": {
+      "currency": "INR",
+      "amount_threshold_minor": 1500000,
+      "sla_ms": 10000,
+      "max_retries": 3,
+      "allow_compensation": true,
+      "prediction_horizon_s": 30,
+      "risk_weights": {
+        "amount": 0.25,
+        "sla": 0.2,
+        "impact": 0.25,
+        "dependency": 0.15,
+        "uncertainty": 0.15
+      },
+      "plan_weights": {
+        "time": 0.35,
+        "cost": 0.3,
+        "disruption": 0.2,
+        "failure": 0.15
+      }
+    },
+    "policy_version": "v1",
+    "plan_estimates": "fixed conservative defaults",
+    "lease_seconds": 3,
+    "batch_timeout_seconds": 75,
+    "warmup_seconds": 0,
+    "model_available": true,
+    "model_version": "rf-85e5f50633cb0a9e",
+    "model_sha256": "79306d483e56f3d65604fb47f74e82a7ba881457ab689ad7d09d1ca21b0d9cfb",
+    "model_unavailable_reason": null,
+    "ports": {
+      "order": 56431,
+      "inventory": 56432,
+      "payment": 56433,
+      "control": 56434
+    },
+    "source_hash": "7b4acfa3c6d00d2024e6b9a1854c211a3286e0c4515af505cbb0868ca8b3333d",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.7",
+    "logical_cpu_count": 16,
+    "database_image": "postgres:17-alpine",
+    "docker_version": "29.6.1",
+    "not_live_demo": true,
+    "methodology": "Paired seeded workloads; one synthetic SKU per trial; sequential batches; actual bounded leases; shared authoritative safety gates.",
+    "pilot": true,
+    "finished_at": "2026-12-22T14:01:58.587690+00:00"
+  },
+  "completed_batches": 3,
+  "expected_batches": 3,
+  "rows": [
+    {
+      "strategy": "proposed",
+      "case_id": "00-H0",
+      "repeat": 0,
+      "scenario": "H0",
+      "saga_id": "17b3cf1e-e088-407a-9341-e5b095119564",
+      "quantity": 1,
+      "amount_minor": 249900,
+      "fault_count": 0,
+      "fault_observed": false,
+      "incident_id": null,
+      "final_state": "COMPLETED",
+      "verified": true,
+      "verification": "PASS",
+      "stored_verification": "PASS",
+      "verification_checks": {
+        "INV-01": true,
+        "INV-02": true,
+        "INV-04": true,
+        "INV-05": true
+      },
+      "risk_score": null,
+      "risk_tier": null,
+      "incident_status": null,
+      "fault_onset_at": null,
+      "detected_at": null,
+      "resolved_at": null,
+      "recovery_run_id": null,
+      "detection_ms": null,
+      "recovery_ms": null,
+      "checkout_ms": 758.019,
+      "duplicate_effects": 0,
+      "refund_minor": 0,
+      "cancelled": false,
+      "stock_hold_ms": 234.229,
+      "policy_cost": 0.000781,
+      "attempts": 5,
+      "decision_ms": 0.0,
+      "decision_count": 0,
+      "chosen_plan": null,
+      "decision_errors": [],
+      "decision_evidence": [],
+      "approval_ms": 0.0
+    },
+    {
+      "strategy": "proposed",
+      "case_id": "00-F6",
+      "repeat": 0,
+      "scenario": "F6",
+      "saga_id": "a3ebb8a2-9e72-4a62-81c8-b1bcaf019f52",
+      "quantity": 2,
+      "amount_minor": 499800,
+      "fault_count": 1,
+      "fault_observed": true,
+      "incident_id": "1fa871d1-fff0-4af3-8007-e5e2ecab9984",
+      "final_state": "COMPENSATED",
+      "verified": true,
+      "verification": "PASS",
+      "stored_verification": "PASS",
+      "verification_checks": {
+        "INV-01": true,
+        "INV-03": true,
+        "INV-04": true,
+        "INV-05": true
+      },
+      "risk_score": 39.81,
+      "risk_tier": "LOW",
+      "incident_status": "RESOLVED",
+      "fault_onset_at": "2026-12-22T14:01:41.126416+00:00",
+      "detected_at": "2026-12-22T14:01:41.143122+00:00",
+      "resolved_at": "2026-12-22T14:01:43.589360+00:00",
+      "recovery_run_id": "689d3d38-50f3-4e91-9848-cdcf9096c39c",
+      "detection_ms": 16.706,
+      "recovery_ms": 2446.238,
+      "checkout_ms": 2677.794,
+      "duplicate_effects": 0,
+      "refund_minor": 499800,
+      "cancelled": true,
+      "stock_hold_ms": 2261.205,
+      "policy_cost": 0.807537,
+      "attempts": 7,
+      "decision_ms": 161.721,
+      "decision_count": 1,
+      "chosen_plan": "COMPENSATE",
+      "decision_errors": [],
+      "decision_evidence": [
+        {
+          "simulation_id": "598aaf35-f51d-46bb-9826-fef72af09544",
+          "fresh": true,
+          "snapshot_hash": "4bcfc3b56f166bc8c9b54566a1744b48e3d1770aba26c085875bd357ebe3cbf3",
+          "recommended_plan_id": "5ea1d0c2-d81f-4550-8b0d-fc5b65ea3d26",
+          "chosen_plan": "COMPENSATE",
+          "candidates": [
+            {
+              "plan_type": "COMPENSATE",
+              "status": "SELECTED",
+              "score": 0.37545,
+              "reason": {
+                "reasons": [],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "MANUAL_REQUIRED",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "SAFE_ALTERNATIVE_AVAILABLE",
+                    "message": "A safe terminal projection or bounded recheck is available.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "RECONCILE_ONLY",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "FORWARD_EFFECTS_MISSING",
+                    "message": "Read-only reconciliation cannot complete missing effects.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "RESUME_FORWARD",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "NON_RETRYABLE_STEP",
+                    "message": "CONFIRM_ORDER: known permanent rejection.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "WAIT_AND_RECHECK",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "SAFE_TERMINAL_PLAN_AVAILABLE",
+                    "message": "There is an eligible terminal projection.",
+                    "temporary": false
+                  },
+                  {
+                    "code": "NO_TRANSIENT_UNCERTAINTY",
+                    "message": "No transient uncertainty justifies another wait.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            }
+          ]
+        }
+      ],
+      "approval_ms": 97.119
+    },
+    {
+      "strategy": "proposed",
+      "case_id": "00-F7",
+      "repeat": 0,
+      "scenario": "F7",
+      "saga_id": "cb61428e-b8c6-4f45-aa3a-ded5d9e6fc6a",
+      "quantity": 3,
+      "amount_minor": 16500000,
+      "fault_count": 1,
+      "fault_observed": true,
+      "incident_id": "89ce7860-340d-460f-bb65-3ef2fd2aa08f",
+      "final_state": "COMPLETED",
+      "verified": true,
+      "verification": "PASS",
+      "stored_verification": "PASS",
+      "verification_checks": {
+        "INV-01": true,
+        "INV-02": true,
+        "INV-04": true,
+        "INV-05": true
+      },
+      "risk_score": 73.44,
+      "risk_tier": "HIGH",
+      "incident_status": "RESOLVED",
+      "fault_onset_at": "2026-12-22T14:01:41.322106+00:00",
+      "detected_at": "2026-12-22T14:01:44.650040+00:00",
+      "resolved_at": "2026-12-22T14:01:44.843847+00:00",
+      "recovery_run_id": null,
+      "detection_ms": 3327.934,
+      "recovery_ms": 193.807,
+      "checkout_ms": 3649.458,
+      "duplicate_effects": 0,
+      "refund_minor": 0,
+      "cancelled": false,
+      "stock_hold_ms": 3483.45,
+      "policy_cost": 0.011612,
+      "attempts": 5,
+      "decision_ms": 0.0,
+      "decision_count": 0,
+      "chosen_plan": null,
+      "decision_errors": [],
+      "decision_evidence": [],
+      "approval_ms": 0.0
+    },
+    {
+      "strategy": "proposed",
+      "case_id": "00-F2",
+      "repeat": 0,
+      "scenario": "F2",
+      "saga_id": "4b0f542e-f61c-45eb-b7e7-552277c1f76e",
+      "quantity": 2,
+      "amount_minor": 3000000,
+      "fault_count": 1,
+      "fault_observed": true,
+      "incident_id": "6529b928-1b63-4a2d-8cdb-34a942a7f424",
+      "final_state": "COMPLETED",
+      "verified": true,
+      "verification": "PASS",
+      "stored_verification": "PASS",
+      "verification_checks": {
+        "INV-01": true,
+        "INV-02": true,
+        "INV-04": true,
+        "INV-05": true
+      },
+      "risk_score": 66.87,
+      "risk_tier": "MEDIUM",
+      "incident_status": "RESOLVED",
+      "fault_onset_at": "2026-12-22T14:01:41.520994+00:00",
+      "detected_at": "2026-12-22T14:01:41.545424+00:00",
+      "resolved_at": "2026-12-22T14:01:42.658898+00:00",
+      "recovery_run_id": "6a4290cd-8753-45c7-9bca-cba739a78869",
+      "detection_ms": 24.43,
+      "recovery_ms": 1113.474,
+      "checkout_ms": 1276.27,
+      "duplicate_effects": 0,
+      "refund_minor": 0,
+      "cancelled": false,
+      "stock_hold_ms": 1043.862,
+      "policy_cost": 0.00348,
+      "attempts": 5,
+      "decision_ms": 215.226,
+      "decision_count": 1,
+      "chosen_plan": "RESUME_FORWARD",
+      "decision_errors": [],
+      "decision_evidence": [
+        {
+          "simulation_id": "fb6d5a23-b513-4010-a15f-876ccdf56694",
+          "fresh": true,
+          "snapshot_hash": "df2edf2fa29234a97ef2c76b5e14c5853af26472e2f465c1e9c0c7054e5f889e",
+          "recommended_plan_id": "e2f367d7-c19d-4bcb-bfd9-cb5f7c74badd",
+          "chosen_plan": "RESUME_FORWARD",
+          "candidates": [
+            {
+              "plan_type": "RESUME_FORWARD",
+              "status": "SELECTED",
+              "score": 0.2359,
+              "reason": {
+                "reasons": [],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "COMPENSATE",
+              "status": "ELIGIBLE",
+              "score": 0.39465,
+              "reason": {
+                "reasons": [],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "MANUAL_REQUIRED",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "SAFE_ALTERNATIVE_AVAILABLE",
+                    "message": "A safe terminal projection or bounded recheck is available.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "RECONCILE_ONLY",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "FORWARD_EFFECTS_MISSING",
+                    "message": "Read-only reconciliation cannot complete missing effects.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "WAIT_AND_RECHECK",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "SAFE_TERMINAL_PLAN_AVAILABLE",
+                    "message": "There is an eligible terminal projection.",
+                    "temporary": false
+                  },
+                  {
+                    "code": "NO_TRANSIENT_UNCERTAINTY",
+                    "message": "No transient uncertainty justifies another wait.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            }
+          ]
+        }
+      ],
+      "approval_ms": 102.828
+    },
+    {
+      "strategy": "proposed",
+      "case_id": "00-F8",
+      "repeat": 0,
+      "scenario": "F8",
+      "saga_id": "af4e9018-06d6-41c8-bbfe-ba81c7ed55a7",
+      "quantity": 2,
+      "amount_minor": 499800,
+      "fault_count": 1,
+      "fault_observed": true,
+      "incident_id": "a95cf9e7-4c2e-45a1-b25d-9881decf8a0c",
+      "final_state": "COMPENSATED",
+      "verified": true,
+      "verification": "PASS",
+      "stored_verification": "PASS",
+      "verification_checks": {
+        "INV-01": true,
+        "INV-03": true,
+        "INV-04": true,
+        "INV-05": true
+      },
+      "risk_score": 39.75,
+      "risk_tier": "LOW",
+      "incident_status": "RESOLVED",
+      "fault_onset_at": "2026-12-22T14:01:41.782052+00:00",
+      "detected_at": "2026-12-22T14:01:41.802391+00:00",
+      "resolved_at": "2026-12-22T14:01:47.860480+00:00",
+      "recovery_run_id": "59e3e65a-c40f-4d71-9408-753919d39d14",
+      "detection_ms": 20.339,
+      "recovery_ms": 6058.089,
+      "checkout_ms": 6255.601,
+      "duplicate_effects": 0,
+      "refund_minor": 499800,
+      "cancelled": true,
+      "stock_hold_ms": 5872.804,
+      "policy_cost": 0.819576,
+      "attempts": 7,
+      "decision_ms": 162.614,
+      "decision_count": 1,
+      "chosen_plan": "COMPENSATE",
+      "decision_errors": [],
+      "decision_evidence": [
+        {
+          "simulation_id": "6723d5f4-d2e0-48f6-a0fe-23494b30a667",
+          "fresh": true,
+          "snapshot_hash": "c6d8ca258b6e2a9e76e240125d15e253db485ca643c6436d77d613c06096d7fa",
+          "recommended_plan_id": "ca7b93b4-9eb7-43c0-b322-e41e6f415489",
+          "chosen_plan": "COMPENSATE",
+          "candidates": [
+            {
+              "plan_type": "COMPENSATE",
+              "status": "SELECTED",
+              "score": 0.37545,
+              "reason": {
+                "reasons": [],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "MANUAL_REQUIRED",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "SAFE_ALTERNATIVE_AVAILABLE",
+                    "message": "A safe terminal projection or bounded recheck is available.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "RECONCILE_ONLY",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "FORWARD_EFFECTS_MISSING",
+                    "message": "Read-only reconciliation cannot complete missing effects.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "RESUME_FORWARD",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "NON_RETRYABLE_STEP",
+                    "message": "CONFIRM_ORDER: known permanent rejection.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "WAIT_AND_RECHECK",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "SAFE_TERMINAL_PLAN_AVAILABLE",
+                    "message": "There is an eligible terminal projection.",
+                    "temporary": false
+                  },
+                  {
+                    "code": "NO_TRANSIENT_UNCERTAINTY",
+                    "message": "No transient uncertainty justifies another wait.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            }
+          ]
+        }
+      ],
+      "approval_ms": 99.89
+    },
+    {
+      "strategy": "fixed_retry",
+      "case_id": "00-H0",
+      "repeat": 0,
+      "scenario": "H0",
+      "saga_id": "15a8c396-a64b-467e-a4ab-fe64eefe5198",
+      "quantity": 1,
+      "amount_minor": 249900,
+      "fault_count": 0,
+      "fault_observed": false,
+      "incident_id": null,
+      "final_state": "COMPLETED",
+      "verified": true,
+      "verification": "PASS",
+      "stored_verification": "PASS",
+      "verification_checks": {
+        "INV-01": true,
+        "INV-02": true,
+        "INV-04": true,
+        "INV-05": true
+      },
+      "risk_score": null,
+      "risk_tier": null,
+      "incident_status": null,
+      "fault_onset_at": null,
+      "detected_at": null,
+      "resolved_at": null,
+      "recovery_run_id": null,
+      "detection_ms": null,
+      "recovery_ms": null,
+      "checkout_ms": 246.892,
+      "duplicate_effects": 0,
+      "refund_minor": 0,
+      "cancelled": false,
+      "stock_hold_ms": 95.437,
+      "policy_cost": 0.000318,
+      "attempts": 5,
+      "decision_ms": 0.0,
+      "decision_count": 0,
+      "chosen_plan": null,
+      "decision_errors": [],
+      "decision_evidence": [],
+      "approval_ms": 0.0
+    },
+    {
+      "strategy": "fixed_retry",
+      "case_id": "00-F6",
+      "repeat": 0,
+      "scenario": "F6",
+      "saga_id": "995c10a1-d782-4f5d-97aa-933a0799376e",
+      "quantity": 2,
+      "amount_minor": 499800,
+      "fault_count": 1,
+      "fault_observed": true,
+      "incident_id": "a73c6a72-948c-4e56-b8ae-1c95ecd0f8c9",
+      "final_state": "MANUAL_REQUIRED",
+      "verified": false,
+      "verification": "UNKNOWN",
+      "stored_verification": null,
+      "verification_checks": {},
+      "risk_score": 39.68,
+      "risk_tier": "LOW",
+      "incident_status": "MANUAL_REQUIRED",
+      "fault_onset_at": "2026-12-22T14:01:48.631585+00:00",
+      "detected_at": "2026-12-22T14:01:48.646058+00:00",
+      "resolved_at": null,
+      "recovery_run_id": null,
+      "detection_ms": 14.473,
+      "recovery_ms": null,
+      "checkout_ms": null,
+      "duplicate_effects": 0,
+      "refund_minor": 0,
+      "cancelled": false,
+      "stock_hold_ms": 3608.749,
+      "policy_cost": 0.512029,
+      "attempts": 4,
+      "decision_ms": 0.0,
+      "decision_count": 0,
+      "chosen_plan": null,
+      "decision_errors": [],
+      "decision_evidence": [],
+      "approval_ms": 0.0
+    },
+    {
+      "strategy": "fixed_retry",
+      "case_id": "00-F7",
+      "repeat": 0,
+      "scenario": "F7",
+      "saga_id": "80c35fed-bbca-4903-9b62-4a529d1f1142",
+      "quantity": 3,
+      "amount_minor": 16500000,
+      "fault_count": 1,
+      "fault_observed": true,
+      "incident_id": "85cb5103-8a0c-408e-bd9f-c8b8a35c7a0f",
+      "final_state": "COMPLETED",
+      "verified": true,
+      "verification": "PASS",
+      "stored_verification": "PASS",
+      "verification_checks": {
+        "INV-01": true,
+        "INV-02": true,
+        "INV-04": true,
+        "INV-05": true
+      },
+      "risk_score": 73.09,
+      "risk_tier": "HIGH",
+      "incident_status": "RESOLVED",
+      "fault_onset_at": "2026-12-22T14:01:48.812582+00:00",
+      "detected_at": "2026-12-22T14:01:51.966925+00:00",
+      "resolved_at": "2026-12-22T14:01:52.130663+00:00",
+      "recovery_run_id": null,
+      "detection_ms": 3154.343,
+      "recovery_ms": 163.738,
+      "checkout_ms": 3442.165,
+      "duplicate_effects": 0,
+      "refund_minor": 0,
+      "cancelled": false,
+      "stock_hold_ms": 3285.912,
+      "policy_cost": 0.010953,
+      "attempts": 5,
+      "decision_ms": 0.0,
+      "decision_count": 0,
+      "chosen_plan": null,
+      "decision_errors": [],
+      "decision_evidence": [],
+      "approval_ms": 0.0
+    },
+    {
+      "strategy": "fixed_retry",
+      "case_id": "00-F2",
+      "repeat": 0,
+      "scenario": "F2",
+      "saga_id": "9ddfdde8-15fc-4bd7-9b56-1bb8f2663383",
+      "quantity": 2,
+      "amount_minor": 3000000,
+      "fault_count": 1,
+      "fault_observed": true,
+      "incident_id": "1f828ce2-a79c-4f26-a043-37df7ecac312",
+      "final_state": "COMPLETED",
+      "verified": true,
+      "verification": "PASS",
+      "stored_verification": "PASS",
+      "verification_checks": {
+        "INV-01": true,
+        "INV-02": true,
+        "INV-04": true,
+        "INV-05": true
+      },
+      "risk_score": 66.82,
+      "risk_tier": "MEDIUM",
+      "incident_status": "RESOLVED",
+      "fault_onset_at": "2026-12-22T14:01:48.983181+00:00",
+      "detected_at": "2026-12-22T14:01:48.998820+00:00",
+      "resolved_at": "2026-12-22T14:01:50.430025+00:00",
+      "recovery_run_id": null,
+      "detection_ms": 15.639,
+      "recovery_ms": 1431.205,
+      "checkout_ms": 1568.523,
+      "duplicate_effects": 0,
+      "refund_minor": 0,
+      "cancelled": false,
+      "stock_hold_ms": 1414.465,
+      "policy_cost": 0.004715,
+      "attempts": 5,
+      "decision_ms": 0.0,
+      "decision_count": 0,
+      "chosen_plan": null,
+      "decision_errors": [],
+      "decision_evidence": [],
+      "approval_ms": 0.0
+    },
+    {
+      "strategy": "fixed_retry",
+      "case_id": "00-F8",
+      "repeat": 0,
+      "scenario": "F8",
+      "saga_id": "165434ce-0c39-4784-a85c-b3aabadc7845",
+      "quantity": 2,
+      "amount_minor": 499800,
+      "fault_count": 1,
+      "fault_observed": true,
+      "incident_id": "aef347b1-6cdc-40c4-8a25-e46cec6b61df",
+      "final_state": "MANUAL_REQUIRED",
+      "verified": false,
+      "verification": "UNKNOWN",
+      "stored_verification": null,
+      "verification_checks": {},
+      "risk_score": 39.68,
+      "risk_tier": "LOW",
+      "incident_status": "MANUAL_REQUIRED",
+      "fault_onset_at": "2026-12-22T14:01:49.209565+00:00",
+      "detected_at": "2026-12-22T14:01:49.223845+00:00",
+      "resolved_at": null,
+      "recovery_run_id": null,
+      "detection_ms": 14.28,
+      "recovery_ms": null,
+      "checkout_ms": null,
+      "duplicate_effects": 0,
+      "refund_minor": 0,
+      "cancelled": false,
+      "stock_hold_ms": 3171.201,
+      "policy_cost": 0.510571,
+      "attempts": 4,
+      "decision_ms": 0.0,
+      "decision_count": 0,
+      "chosen_plan": null,
+      "decision_errors": [],
+      "decision_evidence": [],
+      "approval_ms": 0.0
+    },
+    {
+      "strategy": "fixed_saga",
+      "case_id": "00-H0",
+      "repeat": 0,
+      "scenario": "H0",
+      "saga_id": "136f470c-744a-4595-bdcf-6f1e9d8b6026",
+      "quantity": 1,
+      "amount_minor": 249900,
+      "fault_count": 0,
+      "fault_observed": false,
+      "incident_id": null,
+      "final_state": "COMPLETED",
+      "verified": true,
+      "verification": "PASS",
+      "stored_verification": "PASS",
+      "verification_checks": {
+        "INV-01": true,
+        "INV-02": true,
+        "INV-04": true,
+        "INV-05": true
+      },
+      "risk_score": null,
+      "risk_tier": null,
+      "incident_status": null,
+      "fault_onset_at": null,
+      "detected_at": null,
+      "resolved_at": null,
+      "recovery_run_id": null,
+      "detection_ms": null,
+      "recovery_ms": null,
+      "checkout_ms": 233.758,
+      "duplicate_effects": 0,
+      "refund_minor": 0,
+      "cancelled": false,
+      "stock_hold_ms": 90.703,
+      "policy_cost": 0.000302,
+      "attempts": 5,
+      "decision_ms": 0.0,
+      "decision_count": 0,
+      "chosen_plan": null,
+      "decision_errors": [],
+      "decision_evidence": [],
+      "approval_ms": 0.0
+    },
+    {
+      "strategy": "fixed_saga",
+      "case_id": "00-F6",
+      "repeat": 0,
+      "scenario": "F6",
+      "saga_id": "2a1b5114-2349-4536-8c3f-3486a0d98a81",
+      "quantity": 2,
+      "amount_minor": 499800,
+      "fault_count": 1,
+      "fault_observed": true,
+      "incident_id": "24a2c764-5dd3-43bc-a042-f8489c15e3dd",
+      "final_state": "COMPENSATED",
+      "verified": true,
+      "verification": "PASS",
+      "stored_verification": "PASS",
+      "verification_checks": {
+        "INV-01": true,
+        "INV-03": true,
+        "INV-04": true,
+        "INV-05": true
+      },
+      "risk_score": 39.66,
+      "risk_tier": "LOW",
+      "incident_status": "RESOLVED",
+      "fault_onset_at": "2026-12-22T14:01:52.789508+00:00",
+      "detected_at": "2026-12-22T14:01:52.803274+00:00",
+      "resolved_at": "2026-12-22T14:01:54.300040+00:00",
+      "recovery_run_id": "00513b91-1466-4538-bf1f-940990c5b6d6",
+      "detection_ms": 13.766,
+      "recovery_ms": 1496.766,
+      "checkout_ms": 1653.412,
+      "duplicate_effects": 0,
+      "refund_minor": 499800,
+      "cancelled": true,
+      "stock_hold_ms": 1345.469,
+      "policy_cost": 0.804485,
+      "attempts": 7,
+      "decision_ms": 142.824,
+      "decision_count": 1,
+      "chosen_plan": "COMPENSATE",
+      "decision_errors": [],
+      "decision_evidence": [
+        {
+          "simulation_id": "e84b3268-da66-450e-8896-0344738955d0",
+          "fresh": true,
+          "snapshot_hash": "a9fac391e97182e15eefa543bc139fb975c0ee9c30e5d2aa674cc91de7d6c71a",
+          "recommended_plan_id": "2d9da15d-1876-49e3-8845-d5a17bd3faf2",
+          "chosen_plan": "COMPENSATE",
+          "candidates": [
+            {
+              "plan_type": "COMPENSATE",
+              "status": "SELECTED",
+              "score": 0.37545,
+              "reason": {
+                "reasons": [],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "MANUAL_REQUIRED",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "SAFE_ALTERNATIVE_AVAILABLE",
+                    "message": "A safe terminal projection or bounded recheck is available.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "RECONCILE_ONLY",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "FORWARD_EFFECTS_MISSING",
+                    "message": "Read-only reconciliation cannot complete missing effects.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "RESUME_FORWARD",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "NON_RETRYABLE_STEP",
+                    "message": "CONFIRM_ORDER: known permanent rejection.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "WAIT_AND_RECHECK",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "SAFE_TERMINAL_PLAN_AVAILABLE",
+                    "message": "There is an eligible terminal projection.",
+                    "temporary": false
+                  },
+                  {
+                    "code": "NO_TRANSIENT_UNCERTAINTY",
+                    "message": "No transient uncertainty justifies another wait.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            }
+          ]
+        }
+      ],
+      "approval_ms": 79.722
+    },
+    {
+      "strategy": "fixed_saga",
+      "case_id": "00-F7",
+      "repeat": 0,
+      "scenario": "F7",
+      "saga_id": "732a3084-d9ad-4f35-a445-efa760faaf3a",
+      "quantity": 3,
+      "amount_minor": 16500000,
+      "fault_count": 1,
+      "fault_observed": true,
+      "incident_id": "0e20346e-48f6-42e5-81ad-4e0347944c63",
+      "final_state": "COMPLETED",
+      "verified": true,
+      "verification": "PASS",
+      "stored_verification": "PASS",
+      "verification_checks": {
+        "INV-01": true,
+        "INV-02": true,
+        "INV-04": true,
+        "INV-05": true
+      },
+      "risk_score": 73.29,
+      "risk_tier": "HIGH",
+      "incident_status": "RESOLVED",
+      "fault_onset_at": "2026-12-22T14:01:52.959635+00:00",
+      "detected_at": "2026-12-22T14:01:56.225651+00:00",
+      "resolved_at": "2026-12-22T14:01:56.393425+00:00",
+      "recovery_run_id": null,
+      "detection_ms": 3266.016,
+      "recovery_ms": 167.774,
+      "checkout_ms": 3548.729,
+      "duplicate_effects": 0,
+      "refund_minor": 0,
+      "cancelled": false,
+      "stock_hold_ms": 3398.431,
+      "policy_cost": 0.011328,
+      "attempts": 5,
+      "decision_ms": 0.0,
+      "decision_count": 0,
+      "chosen_plan": null,
+      "decision_errors": [],
+      "decision_evidence": [],
+      "approval_ms": 0.0
+    },
+    {
+      "strategy": "fixed_saga",
+      "case_id": "00-F2",
+      "repeat": 0,
+      "scenario": "F2",
+      "saga_id": "df6ec338-64e4-4486-9783-29f9f1bb0741",
+      "quantity": 2,
+      "amount_minor": 3000000,
+      "fault_count": 1,
+      "fault_observed": true,
+      "incident_id": "c629b21d-5474-493c-888b-1e454e08fd17",
+      "final_state": "COMPENSATED",
+      "verified": true,
+      "verification": "PASS",
+      "stored_verification": "PASS",
+      "verification_checks": {
+        "INV-01": true,
+        "INV-03": true,
+        "INV-04": true,
+        "INV-05": true
+      },
+      "risk_score": 66.8,
+      "risk_tier": "MEDIUM",
+      "incident_status": "RESOLVED",
+      "fault_onset_at": "2026-12-22T14:01:53.124346+00:00",
+      "detected_at": "2026-12-22T14:01:53.138539+00:00",
+      "resolved_at": "2026-12-22T14:01:55.189566+00:00",
+      "recovery_run_id": "4becd4bd-2cca-4d99-a17e-869e223211e1",
+      "detection_ms": 14.193,
+      "recovery_ms": 2051.027,
+      "checkout_ms": 2181.138,
+      "duplicate_effects": 0,
+      "refund_minor": 3000000,
+      "cancelled": true,
+      "stock_hold_ms": 1866.18,
+      "policy_cost": 0.806221,
+      "attempts": 6,
+      "decision_ms": 139.017,
+      "decision_count": 1,
+      "chosen_plan": "COMPENSATE",
+      "decision_errors": [],
+      "decision_evidence": [
+        {
+          "simulation_id": "a94f21f9-5877-4211-883d-9d3e3e9cee97",
+          "fresh": true,
+          "snapshot_hash": "13cb75933b7520909c4d9edba1e0dabbdca750c7fed44dd1ce70356ab7e8bf12",
+          "recommended_plan_id": "b29c56d4-612b-4a78-87a5-1b269534fe34",
+          "chosen_plan": "COMPENSATE",
+          "candidates": [
+            {
+              "plan_type": "RESUME_FORWARD",
+              "status": "SELECTED",
+              "score": 0.2359,
+              "reason": {
+                "reasons": [],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "COMPENSATE",
+              "status": "ELIGIBLE",
+              "score": 0.39465,
+              "reason": {
+                "reasons": [],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "MANUAL_REQUIRED",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "SAFE_ALTERNATIVE_AVAILABLE",
+                    "message": "A safe terminal projection or bounded recheck is available.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "RECONCILE_ONLY",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "FORWARD_EFFECTS_MISSING",
+                    "message": "Read-only reconciliation cannot complete missing effects.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "WAIT_AND_RECHECK",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "SAFE_TERMINAL_PLAN_AVAILABLE",
+                    "message": "There is an eligible terminal projection.",
+                    "temporary": false
+                  },
+                  {
+                    "code": "NO_TRANSIENT_UNCERTAINTY",
+                    "message": "No transient uncertainty justifies another wait.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            }
+          ]
+        }
+      ],
+      "approval_ms": 73.31
+    },
+    {
+      "strategy": "fixed_saga",
+      "case_id": "00-F8",
+      "repeat": 0,
+      "scenario": "F8",
+      "saga_id": "e162c6ab-e21b-432e-a03a-786dbf54d12e",
+      "quantity": 2,
+      "amount_minor": 499800,
+      "fault_count": 1,
+      "fault_observed": true,
+      "incident_id": "23c14edd-a5e3-4277-9dd0-b7e70d935913",
+      "final_state": "COMPENSATED",
+      "verified": true,
+      "verification": "PASS",
+      "stored_verification": "PASS",
+      "verification_checks": {
+        "INV-01": true,
+        "INV-03": true,
+        "INV-04": true,
+        "INV-05": true
+      },
+      "risk_score": 39.67,
+      "risk_tier": "LOW",
+      "incident_status": "RESOLVED",
+      "fault_onset_at": "2026-12-22T14:01:53.340745+00:00",
+      "detected_at": "2026-12-22T14:01:53.354994+00:00",
+      "resolved_at": "2026-12-22T14:01:58.304093+00:00",
+      "recovery_run_id": "f1733748-d602-4bad-8245-cfda132eee88",
+      "detection_ms": 14.249,
+      "recovery_ms": 4949.099,
+      "checkout_ms": 5112.286,
+      "duplicate_effects": 0,
+      "refund_minor": 499800,
+      "cancelled": true,
+      "stock_hold_ms": 4801.288,
+      "policy_cost": 0.816004,
+      "attempts": 7,
+      "decision_ms": 143.421,
+      "decision_count": 1,
+      "chosen_plan": "COMPENSATE",
+      "decision_errors": [],
+      "decision_evidence": [
+        {
+          "simulation_id": "c194092e-e86f-4a92-903d-7acb6ae8be81",
+          "fresh": true,
+          "snapshot_hash": "db5cb30b368b1f497b6d690f4a539b9208978e92d173528a7c9ed6f21513aa4e",
+          "recommended_plan_id": "4ceeef4e-1b79-49a1-82e8-3291960ff8d5",
+          "chosen_plan": "COMPENSATE",
+          "candidates": [
+            {
+              "plan_type": "COMPENSATE",
+              "status": "SELECTED",
+              "score": 0.37545,
+              "reason": {
+                "reasons": [],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "MANUAL_REQUIRED",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "SAFE_ALTERNATIVE_AVAILABLE",
+                    "message": "A safe terminal projection or bounded recheck is available.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "RECONCILE_ONLY",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "FORWARD_EFFECTS_MISSING",
+                    "message": "Read-only reconciliation cannot complete missing effects.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "RESUME_FORWARD",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "NON_RETRYABLE_STEP",
+                    "message": "CONFIRM_ORDER: known permanent rejection.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            },
+            {
+              "plan_type": "WAIT_AND_RECHECK",
+              "status": "REJECTED",
+              "score": null,
+              "reason": {
+                "reasons": [
+                  {
+                    "code": "SAFE_TERMINAL_PLAN_AVAILABLE",
+                    "message": "There is an eligible terminal projection.",
+                    "temporary": false
+                  },
+                  {
+                    "code": "NO_TRANSIENT_UNCERTAINTY",
+                    "message": "No transient uncertainty justifies another wait.",
+                    "temporary": false
+                  }
+                ],
+                "advisory_only": true
+              }
+            }
+          ]
+        }
+      ],
+      "approval_ms": 91.231
+    }
+  ],
+  "batch_observations": [
+    {
+      "repeat": 0,
+      "strategy": "proposed",
+      "run_id": "e52bdbe8-9929-40bb-aad3-d245846a37f9",
+      "interruptions": 2,
+      "idle_polls": 6,
+      "enabled": true,
+      "samples": 3,
+      "model_samples": 0,
+      "warnings": 0,
+      "observation_ms": 79.67,
+      "observations": [
+        {
+          "service": "order",
+          "window_end": "2026-12-22T14:01:40.147546+00:00",
+          "mode": "DETERMINISTIC",
+          "model_version": "detector-v1",
+          "probability": null,
+          "warning": false,
+          "reason": "INSUFFICIENT_OR_STALE_TELEMETRY",
+          "quality": {
+            "sample_count": 1,
+            "event_count": 0,
+            "latency_count": 0,
+            "coverage_s": 0.0,
+            "latest_sample_age_s": 0.0,
+            "missing_features": [
+              "error_fraction",
+              "timeout_fraction",
+              "p95_latency_ms"
+            ],
+            "eligible": false
+          }
+        },
+        {
+          "service": "inventory",
+          "window_end": "2026-12-22T14:01:40.147546+00:00",
+          "mode": "DETERMINISTIC",
+          "model_version": "detector-v1",
+          "probability": null,
+          "warning": false,
+          "reason": "INSUFFICIENT_OR_STALE_TELEMETRY",
+          "quality": {
+            "sample_count": 1,
+            "event_count": 0,
+            "latency_count": 0,
+            "coverage_s": 0.0,
+            "latest_sample_age_s": 0.0,
+            "missing_features": [
+              "error_fraction",
+              "timeout_fraction",
+              "p95_latency_ms"
+            ],
+            "eligible": false
+          }
+        },
+        {
+          "service": "payment",
+          "window_end": "2026-12-22T14:01:40.147546+00:00",
+          "mode": "DETERMINISTIC",
+          "model_version": "detector-v1",
+          "probability": null,
+          "warning": false,
+          "reason": "INSUFFICIENT_OR_STALE_TELEMETRY",
+          "quality": {
+            "sample_count": 1,
+            "event_count": 0,
+            "latency_count": 0,
+            "coverage_s": 0.0,
+            "latest_sample_age_s": 0.0,
+            "missing_features": [
+              "error_fraction",
+              "timeout_fraction",
+              "p95_latency_ms"
+            ],
+            "eligible": false
+          }
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "strategy": "fixed_retry",
+      "run_id": "e0d51a2f-10d1-4e58-85e8-26460d579a4b",
+      "interruptions": 1,
+      "idle_polls": 5,
+      "enabled": false,
+      "samples": 0,
+      "model_samples": 0,
+      "warnings": 0,
+      "observation_ms": 0,
+      "observations": []
+    },
+    {
+      "repeat": 0,
+      "strategy": "fixed_saga",
+      "run_id": "eca52709-01dc-4acd-89c6-eb59a77d57a6",
+      "interruptions": 2,
+      "idle_polls": 5,
+      "enabled": false,
+      "samples": 0,
+      "model_samples": 0,
+      "warnings": 0,
+      "observation_ms": 0,
+      "observations": []
+    }
+  ],
+  "strategies": [
+    {
+      "strategy": "fixed_retry",
+      "label": "B1 Fixed retry",
+      "n": 4,
+      "verified": 2,
+      "success_rate": 0.5,
+      "success_ci95": null,
+      "ci_method": "requires at least 2 repeat clusters",
+      "completed": 2,
+      "compensated": 0,
+      "unresolved": 2,
+      "manual_rate": 0.5,
+      "manual_required": 2,
+      "consistency_rate": 0.5,
+      "unknown_final": 2,
+      "undetected": 0,
+      "fault_not_observed": 0,
+      "duplicates": 0,
+      "duplicate_observed_n": 4,
+      "refund_minor": 0,
+      "refund_observed_n": 4,
+      "cancelled": 0,
+      "mean_cost": 0.259567,
+      "detection": {
+        "n": 4,
+        "median_ms": 15.056000000000001,
+        "p95_ms": 2683.537399999999
+      },
+      "recovery": {
+        "n": 2,
+        "median_ms": 797.4715,
+        "p95_ms": 1367.8316499999999
+      },
+      "decision": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "hold": {
+        "n": 4,
+        "median_ms": 3228.5564999999997,
+        "p95_ms": 3560.32345
+      },
+      "healthy_checkout": {
+        "n": 1,
+        "median_ms": 246.892,
+        "p95_ms": 246.892
+      },
+      "healthy_n": 1,
+      "healthy_verified": 1,
+      "plans": {
+        "NONE": 4
+      }
+    },
+    {
+      "strategy": "fixed_saga",
+      "label": "B2 Fixed saga",
+      "n": 4,
+      "verified": 4,
+      "success_rate": 1.0,
+      "success_ci95": null,
+      "ci_method": "requires at least 2 repeat clusters",
+      "completed": 1,
+      "compensated": 3,
+      "unresolved": 0,
+      "manual_rate": 0.0,
+      "manual_required": 0,
+      "consistency_rate": 1.0,
+      "unknown_final": 0,
+      "undetected": 0,
+      "fault_not_observed": 0,
+      "duplicates": 0,
+      "duplicate_observed_n": 4,
+      "refund_minor": 3999600,
+      "refund_observed_n": 4,
+      "cancelled": 3,
+      "mean_cost": 0.6095094999999999,
+      "detection": {
+        "n": 4,
+        "median_ms": 14.221,
+        "p95_ms": 2778.2509499999987
+      },
+      "recovery": {
+        "n": 4,
+        "median_ms": 1773.8965,
+        "p95_ms": 4514.388199999999
+      },
+      "decision": {
+        "n": 3,
+        "median_ms": 142.824,
+        "p95_ms": 143.3613
+      },
+      "hold": {
+        "n": 4,
+        "median_ms": 2632.3055,
+        "p95_ms": 4590.859449999999
+      },
+      "healthy_checkout": {
+        "n": 1,
+        "median_ms": 233.758,
+        "p95_ms": 233.758
+      },
+      "healthy_n": 1,
+      "healthy_verified": 1,
+      "plans": {
+        "COMPENSATE": 3,
+        "NONE": 1
+      }
+    },
+    {
+      "strategy": "proposed",
+      "label": "P DataAfterlife",
+      "n": 4,
+      "verified": 4,
+      "success_rate": 1.0,
+      "success_ci95": null,
+      "ci_method": "requires at least 2 repeat clusters",
+      "completed": 2,
+      "compensated": 2,
+      "unresolved": 0,
+      "manual_rate": 0.0,
+      "manual_required": 0,
+      "consistency_rate": 1.0,
+      "unknown_final": 0,
+      "undetected": 0,
+      "fault_not_observed": 0,
+      "duplicates": 0,
+      "duplicate_observed_n": 4,
+      "refund_minor": 999600,
+      "refund_observed_n": 4,
+      "cancelled": 2,
+      "mean_cost": 0.41055125,
+      "detection": {
+        "n": 4,
+        "median_ms": 22.3845,
+        "p95_ms": 2832.408399999999
+      },
+      "recovery": {
+        "n": 4,
+        "median_ms": 1779.8559999999998,
+        "p95_ms": 5516.311349999998
+      },
+      "decision": {
+        "n": 3,
+        "median_ms": 162.614,
+        "p95_ms": 209.9648
+      },
+      "hold": {
+        "n": 4,
+        "median_ms": 2872.3275,
+        "p95_ms": 5514.400899999999
+      },
+      "healthy_checkout": {
+        "n": 1,
+        "median_ms": 758.019,
+        "p95_ms": 758.019
+      },
+      "healthy_n": 1,
+      "healthy_verified": 1,
+      "plans": {
+        "COMPENSATE": 2,
+        "NONE": 1,
+        "RESUME_FORWARD": 1
+      }
+    }
+  ],
+  "paired": [
+    {
+      "comparator": "fixed_retry",
+      "paired_n": 4,
+      "proposed_only": 2,
+      "comparator_only": 0,
+      "delta_percentage_points": 50.0,
+      "both_verified_n": 2,
+      "median_recovery_delta_ms": -143.83100000000002
+    },
+    {
+      "comparator": "fixed_saga",
+      "paired_n": 4,
+      "proposed_only": 0,
+      "comparator_only": 0,
+      "delta_percentage_points": 0.0,
+      "both_verified_n": 4,
+      "median_recovery_delta_ms": 487.7524999999999
+    }
+  ],
+  "paired_scenarios": [
+    {
+      "scenario": "F2",
+      "comparator": "fixed_retry",
+      "paired_n": 1,
+      "proposed_only": 0,
+      "comparator_only": 0,
+      "delta_percentage_points": 0.0,
+      "both_verified_n": 1,
+      "median_recovery_delta_ms": -317.731
+    },
+    {
+      "scenario": "F2",
+      "comparator": "fixed_saga",
+      "paired_n": 1,
+      "proposed_only": 0,
+      "comparator_only": 0,
+      "delta_percentage_points": 0.0,
+      "both_verified_n": 1,
+      "median_recovery_delta_ms": -937.5530000000001
+    },
+    {
+      "scenario": "F6",
+      "comparator": "fixed_retry",
+      "paired_n": 1,
+      "proposed_only": 1,
+      "comparator_only": 0,
+      "delta_percentage_points": 100.0,
+      "both_verified_n": 0,
+      "median_recovery_delta_ms": null
+    },
+    {
+      "scenario": "F6",
+      "comparator": "fixed_saga",
+      "paired_n": 1,
+      "proposed_only": 0,
+      "comparator_only": 0,
+      "delta_percentage_points": 0.0,
+      "both_verified_n": 1,
+      "median_recovery_delta_ms": 949.4719999999998
+    },
+    {
+      "scenario": "F7",
+      "comparator": "fixed_retry",
+      "paired_n": 1,
+      "proposed_only": 0,
+      "comparator_only": 0,
+      "delta_percentage_points": 0.0,
+      "both_verified_n": 1,
+      "median_recovery_delta_ms": 30.06899999999999
+    },
+    {
+      "scenario": "F7",
+      "comparator": "fixed_saga",
+      "paired_n": 1,
+      "proposed_only": 0,
+      "comparator_only": 0,
+      "delta_percentage_points": 0.0,
+      "both_verified_n": 1,
+      "median_recovery_delta_ms": 26.032999999999987
+    },
+    {
+      "scenario": "F8",
+      "comparator": "fixed_retry",
+      "paired_n": 1,
+      "proposed_only": 1,
+      "comparator_only": 0,
+      "delta_percentage_points": 100.0,
+      "both_verified_n": 0,
+      "median_recovery_delta_ms": null
+    },
+    {
+      "scenario": "F8",
+      "comparator": "fixed_saga",
+      "paired_n": 1,
+      "proposed_only": 0,
+      "comparator_only": 0,
+      "delta_percentage_points": 0.0,
+      "both_verified_n": 1,
+      "median_recovery_delta_ms": 1108.9899999999998
+    }
+  ],
+  "scenarios": [
+    {
+      "strategy": "fixed_retry",
+      "label": "B1 Fixed retry",
+      "scenario": "F2",
+      "n": 1,
+      "verified": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "ci_method": "Wilson",
+      "completed": 1,
+      "compensated": 0,
+      "unresolved": 0,
+      "manual_rate": 0.0,
+      "manual_required": 0,
+      "consistency_rate": 1.0,
+      "unknown_final": 0,
+      "undetected": 0,
+      "fault_not_observed": 0,
+      "duplicates": 0,
+      "duplicate_observed_n": 1,
+      "refund_minor": 0,
+      "refund_observed_n": 1,
+      "cancelled": 0,
+      "mean_cost": 0.004715,
+      "detection": {
+        "n": 1,
+        "median_ms": 15.639,
+        "p95_ms": 15.639
+      },
+      "recovery": {
+        "n": 1,
+        "median_ms": 1431.205,
+        "p95_ms": 1431.205
+      },
+      "decision": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "hold": {
+        "n": 1,
+        "median_ms": 1414.465,
+        "p95_ms": 1414.465
+      },
+      "healthy_checkout": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "healthy_n": 0,
+      "healthy_verified": 0,
+      "plans": {
+        "NONE": 1
+      }
+    },
+    {
+      "strategy": "fixed_saga",
+      "label": "B2 Fixed saga",
+      "scenario": "F2",
+      "n": 1,
+      "verified": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "ci_method": "Wilson",
+      "completed": 0,
+      "compensated": 1,
+      "unresolved": 0,
+      "manual_rate": 0.0,
+      "manual_required": 0,
+      "consistency_rate": 1.0,
+      "unknown_final": 0,
+      "undetected": 0,
+      "fault_not_observed": 0,
+      "duplicates": 0,
+      "duplicate_observed_n": 1,
+      "refund_minor": 3000000,
+      "refund_observed_n": 1,
+      "cancelled": 1,
+      "mean_cost": 0.806221,
+      "detection": {
+        "n": 1,
+        "median_ms": 14.193,
+        "p95_ms": 14.193
+      },
+      "recovery": {
+        "n": 1,
+        "median_ms": 2051.027,
+        "p95_ms": 2051.027
+      },
+      "decision": {
+        "n": 1,
+        "median_ms": 139.017,
+        "p95_ms": 139.017
+      },
+      "hold": {
+        "n": 1,
+        "median_ms": 1866.18,
+        "p95_ms": 1866.18
+      },
+      "healthy_checkout": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "healthy_n": 0,
+      "healthy_verified": 0,
+      "plans": {
+        "COMPENSATE": 1
+      }
+    },
+    {
+      "strategy": "proposed",
+      "label": "P DataAfterlife",
+      "scenario": "F2",
+      "n": 1,
+      "verified": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "ci_method": "Wilson",
+      "completed": 1,
+      "compensated": 0,
+      "unresolved": 0,
+      "manual_rate": 0.0,
+      "manual_required": 0,
+      "consistency_rate": 1.0,
+      "unknown_final": 0,
+      "undetected": 0,
+      "fault_not_observed": 0,
+      "duplicates": 0,
+      "duplicate_observed_n": 1,
+      "refund_minor": 0,
+      "refund_observed_n": 1,
+      "cancelled": 0,
+      "mean_cost": 0.00348,
+      "detection": {
+        "n": 1,
+        "median_ms": 24.43,
+        "p95_ms": 24.43
+      },
+      "recovery": {
+        "n": 1,
+        "median_ms": 1113.474,
+        "p95_ms": 1113.474
+      },
+      "decision": {
+        "n": 1,
+        "median_ms": 215.226,
+        "p95_ms": 215.226
+      },
+      "hold": {
+        "n": 1,
+        "median_ms": 1043.862,
+        "p95_ms": 1043.862
+      },
+      "healthy_checkout": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "healthy_n": 0,
+      "healthy_verified": 0,
+      "plans": {
+        "RESUME_FORWARD": 1
+      }
+    },
+    {
+      "strategy": "fixed_retry",
+      "label": "B1 Fixed retry",
+      "scenario": "F6",
+      "n": 1,
+      "verified": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0,
+        0.7934506856227534
+      ],
+      "ci_method": "Wilson",
+      "completed": 0,
+      "compensated": 0,
+      "unresolved": 1,
+      "manual_rate": 1.0,
+      "manual_required": 1,
+      "consistency_rate": 0.0,
+      "unknown_final": 1,
+      "undetected": 0,
+      "fault_not_observed": 0,
+      "duplicates": 0,
+      "duplicate_observed_n": 1,
+      "refund_minor": 0,
+      "refund_observed_n": 1,
+      "cancelled": 0,
+      "mean_cost": 0.512029,
+      "detection": {
+        "n": 1,
+        "median_ms": 14.473,
+        "p95_ms": 14.473
+      },
+      "recovery": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "decision": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "hold": {
+        "n": 1,
+        "median_ms": 3608.749,
+        "p95_ms": 3608.749
+      },
+      "healthy_checkout": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "healthy_n": 0,
+      "healthy_verified": 0,
+      "plans": {
+        "NONE": 1
+      }
+    },
+    {
+      "strategy": "fixed_saga",
+      "label": "B2 Fixed saga",
+      "scenario": "F6",
+      "n": 1,
+      "verified": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "ci_method": "Wilson",
+      "completed": 0,
+      "compensated": 1,
+      "unresolved": 0,
+      "manual_rate": 0.0,
+      "manual_required": 0,
+      "consistency_rate": 1.0,
+      "unknown_final": 0,
+      "undetected": 0,
+      "fault_not_observed": 0,
+      "duplicates": 0,
+      "duplicate_observed_n": 1,
+      "refund_minor": 499800,
+      "refund_observed_n": 1,
+      "cancelled": 1,
+      "mean_cost": 0.804485,
+      "detection": {
+        "n": 1,
+        "median_ms": 13.766,
+        "p95_ms": 13.766
+      },
+      "recovery": {
+        "n": 1,
+        "median_ms": 1496.766,
+        "p95_ms": 1496.766
+      },
+      "decision": {
+        "n": 1,
+        "median_ms": 142.824,
+        "p95_ms": 142.824
+      },
+      "hold": {
+        "n": 1,
+        "median_ms": 1345.469,
+        "p95_ms": 1345.469
+      },
+      "healthy_checkout": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "healthy_n": 0,
+      "healthy_verified": 0,
+      "plans": {
+        "COMPENSATE": 1
+      }
+    },
+    {
+      "strategy": "proposed",
+      "label": "P DataAfterlife",
+      "scenario": "F6",
+      "n": 1,
+      "verified": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "ci_method": "Wilson",
+      "completed": 0,
+      "compensated": 1,
+      "unresolved": 0,
+      "manual_rate": 0.0,
+      "manual_required": 0,
+      "consistency_rate": 1.0,
+      "unknown_final": 0,
+      "undetected": 0,
+      "fault_not_observed": 0,
+      "duplicates": 0,
+      "duplicate_observed_n": 1,
+      "refund_minor": 499800,
+      "refund_observed_n": 1,
+      "cancelled": 1,
+      "mean_cost": 0.807537,
+      "detection": {
+        "n": 1,
+        "median_ms": 16.706,
+        "p95_ms": 16.706
+      },
+      "recovery": {
+        "n": 1,
+        "median_ms": 2446.238,
+        "p95_ms": 2446.238
+      },
+      "decision": {
+        "n": 1,
+        "median_ms": 161.721,
+        "p95_ms": 161.721
+      },
+      "hold": {
+        "n": 1,
+        "median_ms": 2261.205,
+        "p95_ms": 2261.205
+      },
+      "healthy_checkout": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "healthy_n": 0,
+      "healthy_verified": 0,
+      "plans": {
+        "COMPENSATE": 1
+      }
+    },
+    {
+      "strategy": "fixed_retry",
+      "label": "B1 Fixed retry",
+      "scenario": "F7",
+      "n": 1,
+      "verified": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "ci_method": "Wilson",
+      "completed": 1,
+      "compensated": 0,
+      "unresolved": 0,
+      "manual_rate": 0.0,
+      "manual_required": 0,
+      "consistency_rate": 1.0,
+      "unknown_final": 0,
+      "undetected": 0,
+      "fault_not_observed": 0,
+      "duplicates": 0,
+      "duplicate_observed_n": 1,
+      "refund_minor": 0,
+      "refund_observed_n": 1,
+      "cancelled": 0,
+      "mean_cost": 0.010953,
+      "detection": {
+        "n": 1,
+        "median_ms": 3154.343,
+        "p95_ms": 3154.343
+      },
+      "recovery": {
+        "n": 1,
+        "median_ms": 163.738,
+        "p95_ms": 163.738
+      },
+      "decision": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "hold": {
+        "n": 1,
+        "median_ms": 3285.912,
+        "p95_ms": 3285.912
+      },
+      "healthy_checkout": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "healthy_n": 0,
+      "healthy_verified": 0,
+      "plans": {
+        "NONE": 1
+      }
+    },
+    {
+      "strategy": "fixed_saga",
+      "label": "B2 Fixed saga",
+      "scenario": "F7",
+      "n": 1,
+      "verified": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "ci_method": "Wilson",
+      "completed": 1,
+      "compensated": 0,
+      "unresolved": 0,
+      "manual_rate": 0.0,
+      "manual_required": 0,
+      "consistency_rate": 1.0,
+      "unknown_final": 0,
+      "undetected": 0,
+      "fault_not_observed": 0,
+      "duplicates": 0,
+      "duplicate_observed_n": 1,
+      "refund_minor": 0,
+      "refund_observed_n": 1,
+      "cancelled": 0,
+      "mean_cost": 0.011328,
+      "detection": {
+        "n": 1,
+        "median_ms": 3266.016,
+        "p95_ms": 3266.016
+      },
+      "recovery": {
+        "n": 1,
+        "median_ms": 167.774,
+        "p95_ms": 167.774
+      },
+      "decision": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "hold": {
+        "n": 1,
+        "median_ms": 3398.431,
+        "p95_ms": 3398.431
+      },
+      "healthy_checkout": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "healthy_n": 0,
+      "healthy_verified": 0,
+      "plans": {
+        "NONE": 1
+      }
+    },
+    {
+      "strategy": "proposed",
+      "label": "P DataAfterlife",
+      "scenario": "F7",
+      "n": 1,
+      "verified": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "ci_method": "Wilson",
+      "completed": 1,
+      "compensated": 0,
+      "unresolved": 0,
+      "manual_rate": 0.0,
+      "manual_required": 0,
+      "consistency_rate": 1.0,
+      "unknown_final": 0,
+      "undetected": 0,
+      "fault_not_observed": 0,
+      "duplicates": 0,
+      "duplicate_observed_n": 1,
+      "refund_minor": 0,
+      "refund_observed_n": 1,
+      "cancelled": 0,
+      "mean_cost": 0.011612,
+      "detection": {
+        "n": 1,
+        "median_ms": 3327.934,
+        "p95_ms": 3327.934
+      },
+      "recovery": {
+        "n": 1,
+        "median_ms": 193.807,
+        "p95_ms": 193.807
+      },
+      "decision": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "hold": {
+        "n": 1,
+        "median_ms": 3483.45,
+        "p95_ms": 3483.45
+      },
+      "healthy_checkout": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "healthy_n": 0,
+      "healthy_verified": 0,
+      "plans": {
+        "NONE": 1
+      }
+    },
+    {
+      "strategy": "fixed_retry",
+      "label": "B1 Fixed retry",
+      "scenario": "F8",
+      "n": 1,
+      "verified": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0,
+        0.7934506856227534
+      ],
+      "ci_method": "Wilson",
+      "completed": 0,
+      "compensated": 0,
+      "unresolved": 1,
+      "manual_rate": 1.0,
+      "manual_required": 1,
+      "consistency_rate": 0.0,
+      "unknown_final": 1,
+      "undetected": 0,
+      "fault_not_observed": 0,
+      "duplicates": 0,
+      "duplicate_observed_n": 1,
+      "refund_minor": 0,
+      "refund_observed_n": 1,
+      "cancelled": 0,
+      "mean_cost": 0.510571,
+      "detection": {
+        "n": 1,
+        "median_ms": 14.28,
+        "p95_ms": 14.28
+      },
+      "recovery": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "decision": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "hold": {
+        "n": 1,
+        "median_ms": 3171.201,
+        "p95_ms": 3171.201
+      },
+      "healthy_checkout": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "healthy_n": 0,
+      "healthy_verified": 0,
+      "plans": {
+        "NONE": 1
+      }
+    },
+    {
+      "strategy": "fixed_saga",
+      "label": "B2 Fixed saga",
+      "scenario": "F8",
+      "n": 1,
+      "verified": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "ci_method": "Wilson",
+      "completed": 0,
+      "compensated": 1,
+      "unresolved": 0,
+      "manual_rate": 0.0,
+      "manual_required": 0,
+      "consistency_rate": 1.0,
+      "unknown_final": 0,
+      "undetected": 0,
+      "fault_not_observed": 0,
+      "duplicates": 0,
+      "duplicate_observed_n": 1,
+      "refund_minor": 499800,
+      "refund_observed_n": 1,
+      "cancelled": 1,
+      "mean_cost": 0.816004,
+      "detection": {
+        "n": 1,
+        "median_ms": 14.249,
+        "p95_ms": 14.249
+      },
+      "recovery": {
+        "n": 1,
+        "median_ms": 4949.099,
+        "p95_ms": 4949.099
+      },
+      "decision": {
+        "n": 1,
+        "median_ms": 143.421,
+        "p95_ms": 143.421
+      },
+      "hold": {
+        "n": 1,
+        "median_ms": 4801.288,
+        "p95_ms": 4801.288
+      },
+      "healthy_checkout": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "healthy_n": 0,
+      "healthy_verified": 0,
+      "plans": {
+        "COMPENSATE": 1
+      }
+    },
+    {
+      "strategy": "proposed",
+      "label": "P DataAfterlife",
+      "scenario": "F8",
+      "n": 1,
+      "verified": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654931437724644,
+        0.9999999999999999
+      ],
+      "ci_method": "Wilson",
+      "completed": 0,
+      "compensated": 1,
+      "unresolved": 0,
+      "manual_rate": 0.0,
+      "manual_required": 0,
+      "consistency_rate": 1.0,
+      "unknown_final": 0,
+      "undetected": 0,
+      "fault_not_observed": 0,
+      "duplicates": 0,
+      "duplicate_observed_n": 1,
+      "refund_minor": 499800,
+      "refund_observed_n": 1,
+      "cancelled": 1,
+      "mean_cost": 0.819576,
+      "detection": {
+        "n": 1,
+        "median_ms": 20.339,
+        "p95_ms": 20.339
+      },
+      "recovery": {
+        "n": 1,
+        "median_ms": 6058.089,
+        "p95_ms": 6058.089
+      },
+      "decision": {
+        "n": 1,
+        "median_ms": 162.614,
+        "p95_ms": 162.614
+      },
+      "hold": {
+        "n": 1,
+        "median_ms": 5872.804,
+        "p95_ms": 5872.804
+      },
+      "healthy_checkout": {
+        "n": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "healthy_n": 0,
+      "healthy_verified": 0,
+      "plans": {
+        "COMPENSATE": 1
+      }
+    }
+  ]
+}

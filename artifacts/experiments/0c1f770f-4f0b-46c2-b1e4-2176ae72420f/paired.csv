@@ -1,0 +1,3 @@
+﻿comparator,paired_n,proposed_only,comparator_only,delta_percentage_points,both_verified_n,median_recovery_delta_ms
+fixed_retry,4,2,0,50.0,2,-143.83100000000002
+fixed_saga,4,0,0,0.0,4,487.7524999999999

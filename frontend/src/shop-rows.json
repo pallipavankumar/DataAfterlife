@@ -1,0 +1,34 @@
+{
+  "customers":[
+    {"customer_id":11,"display_name":"Demo customer A","joined_at":"2026-01-04"},
+    {"customer_id":12,"display_name":"Demo customer B","joined_at":"2026-01-15"},
+    {"customer_id":13,"display_name":"Demo customer C","joined_at":"2026-03-18"}
+  ],
+  "warehouses":[{"warehouse_id":1,"city":"Chennai"},{"warehouse_id":2,"city":"Bengaluru"}],
+  "products":[
+    {"sku":"HEADSET-01","label":"Headset","price_minor":249900},
+    {"sku":"PHONE-01","label":"Phone","price_minor":1500000},
+    {"sku":"LAPTOP-01","label":"Laptop","price_minor":5500000}
+  ],
+  "orders":[
+    {"order_id":1001,"customer_id":11,"warehouse_id":1,"placed_at":"2026-05-01","status":"DELIVERED","amount_minor":249900},
+    {"order_id":1002,"customer_id":12,"warehouse_id":2,"placed_at":"2026-05-03","status":"CONFIRMED","amount_minor":1500000},
+    {"order_id":1003,"customer_id":11,"warehouse_id":1,"placed_at":"2026-05-05","status":"PENDING","amount_minor":5500000},
+    {"order_id":1004,"customer_id":13,"warehouse_id":2,"placed_at":"2026-05-06","status":"DRAFT","amount_minor":249900}
+  ],
+  "order_items":[
+    {"order_id":1001,"sku":"HEADSET-01","quantity":1},
+    {"order_id":1002,"sku":"PHONE-01","quantity":1},
+    {"order_id":1003,"sku":"LAPTOP-01","quantity":1}
+  ],
+  "payments":[
+    {"payment_id":501,"order_id":1001,"amount_minor":249900,"status":"PARTIALLY_REFUNDED"},
+    {"payment_id":502,"order_id":1002,"amount_minor":1500000,"status":"CAPTURED"}
+  ],
+  "refunds":[{"refund_id":701,"payment_id":501,"amount_minor":50000}],
+  "returns":[{"return_id":901,"order_id":1001,"sku":"HEADSET-01"}],
+  "shipments":[
+    {"shipment_id":801,"order_id":1001,"tracking_code":"DEMO-801"},
+    {"shipment_id":802,"order_id":1002,"tracking_code":null}
+  ]
+}

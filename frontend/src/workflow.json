@@ -1,0 +1,43 @@
+{
+  "graph_version": "checkout-dag-v1",
+  "nodes": [
+    {
+      "id": "CREATE_ORDER",
+      "service": "order"
+    },
+    {
+      "id": "RESERVE_STOCK",
+      "service": "inventory"
+    },
+    {
+      "id": "CAPTURE_PAYMENT",
+      "service": "payment"
+    },
+    {
+      "id": "CONFIRM_ORDER",
+      "service": "order"
+    },
+    {
+      "id": "COMMIT_STOCK",
+      "service": "inventory"
+    }
+  ],
+  "edges": [
+    {
+      "source": "CREATE_ORDER",
+      "target": "RESERVE_STOCK"
+    },
+    {
+      "source": "RESERVE_STOCK",
+      "target": "CAPTURE_PAYMENT"
+    },
+    {
+      "source": "CAPTURE_PAYMENT",
+      "target": "CONFIRM_ORDER"
+    },
+    {
+      "source": "CONFIRM_ORDER",
+      "target": "COMMIT_STOCK"
+    }
+  ]
+}

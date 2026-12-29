@@ -1,0 +1,28 @@
+{
+  "books": [
+    {
+      "book_id": "B001",
+      "title": "Databases"
+    },
+    {
+      "book_id": "B002",
+      "title": "Networks"
+    }
+  ],
+  "loans": [
+    {
+      "loan_id": 10,
+      "book_id": "B001"
+    },
+    {
+      "loan_id": 11,
+      "book_id": "B002"
+    }
+  ],
+  "returns": [
+    {
+      "return_id": 1,
+      "loan_id": 10
+    }
+  ]
+}

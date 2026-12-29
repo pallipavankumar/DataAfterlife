@@ -1,0 +1,330 @@
+{
+  "format": "dataafterlife-schema-v1",
+  "schema": "main",
+  "engine": "sqlite",
+  "tables": [
+    {
+      "name": "customers",
+      "primary_key": [
+        "customer_id"
+      ],
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "display_name",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "joined_at",
+          "type": "TIMESTAMP",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "order_items",
+      "primary_key": [
+        "order_id",
+        "sku"
+      ],
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "sku",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "quantity",
+          "type": "INTEGER",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "primary_key": [
+        "order_id"
+      ],
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "warehouse_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "placed_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "amount_minor",
+          "type": "INTEGER",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "payments",
+      "primary_key": [
+        "payment_id"
+      ],
+      "columns": [
+        {
+          "name": "payment_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "amount_minor",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "primary_key": [
+        "sku"
+      ],
+      "columns": [
+        {
+          "name": "sku",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "price_minor",
+          "type": "INTEGER",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "refunds",
+      "primary_key": [
+        "refund_id"
+      ],
+      "columns": [
+        {
+          "name": "refund_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "payment_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "amount_minor",
+          "type": "INTEGER",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "returns",
+      "primary_key": [
+        "return_id"
+      ],
+      "columns": [
+        {
+          "name": "return_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "sku",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "shipments",
+      "primary_key": [
+        "shipment_id"
+      ],
+      "columns": [
+        {
+          "name": "shipment_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "tracking_code",
+          "type": "TEXT",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "warehouses",
+      "primary_key": [
+        "warehouse_id"
+      ],
+      "columns": [
+        {
+          "name": "warehouse_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "city",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "order_items",
+      "target": "orders",
+      "target_schema": "main",
+      "columns": [
+        "order_id"
+      ],
+      "target_columns": [
+        "order_id"
+      ],
+      "external": false
+    },
+    {
+      "source": "order_items",
+      "target": "products",
+      "target_schema": "main",
+      "columns": [
+        "sku"
+      ],
+      "target_columns": [
+        "sku"
+      ],
+      "external": false
+    },
+    {
+      "source": "orders",
+      "target": "customers",
+      "target_schema": "main",
+      "columns": [
+        "customer_id"
+      ],
+      "target_columns": [
+        "customer_id"
+      ],
+      "external": false
+    },
+    {
+      "source": "orders",
+      "target": "warehouses",
+      "target_schema": "main",
+      "columns": [
+        "warehouse_id"
+      ],
+      "target_columns": [
+        "warehouse_id"
+      ],
+      "external": false
+    },
+    {
+      "source": "payments",
+      "target": "orders",
+      "target_schema": "main",
+      "columns": [
+        "order_id"
+      ],
+      "target_columns": [
+        "order_id"
+      ],
+      "external": false
+    },
+    {
+      "source": "refunds",
+      "target": "payments",
+      "target_schema": "main",
+      "columns": [
+        "payment_id"
+      ],
+      "target_columns": [
+        "payment_id"
+      ],
+      "external": false
+    },
+    {
+      "source": "returns",
+      "target": "order_items",
+      "target_schema": "main",
+      "columns": [
+        "order_id",
+        "sku"
+      ],
+      "target_columns": [
+        "order_id",
+        "sku"
+      ],
+      "external": false
+    },
+    {
+      "source": "shipments",
+      "target": "orders",
+      "target_schema": "main",
+      "columns": [
+        "order_id"
+      ],
+      "target_columns": [
+        "order_id"
+      ],
+      "external": false
+    }
+  ]
+}

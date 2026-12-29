@@ -1,0 +1,317 @@
+{
+  "version": "1.0.0",
+  "checked_at": "2026-12-22T14:27:46.953892+00:00",
+  "dashboard_bundle": true,
+  "benchmark": {
+    "experiment_id": "0c1f770f-4f0b-46c2-b1e4-2176ae72420f",
+    "finished_at": "2026-12-22T14:01:58.587690+00:00",
+    "seed": 42,
+    "repeats": 1,
+    "scenario_count": 4,
+    "strategy_count": 3,
+    "scenarios": [
+      "F2",
+      "F6",
+      "F7",
+      "F8"
+    ],
+    "complete": true,
+    "affected": 12,
+    "healthy": 3,
+    "healthy_verified": 3,
+    "fault_observed": 12,
+    "duplicate_effects": 0,
+    "duplicate_observed": 15,
+    "measured_cases": 15,
+    "proposed_verified": 4,
+    "proposed_n": 4,
+    "strategy_metrics": [
+      {
+        "strategy": "fixed_retry",
+        "label": "B1 Fixed retry",
+        "n": 4,
+        "verified": 2,
+        "success_rate": 0.5,
+        "success_ci95": null,
+        "ci_method": "requires at least 2 repeat clusters",
+        "completed": 2,
+        "compensated": 0,
+        "unresolved": 2,
+        "manual_rate": 0.5,
+        "manual_required": 2,
+        "consistency_rate": 0.5,
+        "unknown_final": 2,
+        "undetected": 0,
+        "fault_not_observed": 0,
+        "duplicates": 0,
+        "duplicate_observed_n": 4,
+        "refund_minor": 0,
+        "refund_observed_n": 4,
+        "cancelled": 0,
+        "mean_cost": 0.259567,
+        "detection": {
+          "n": 4,
+          "median_ms": 15.056000000000001,
+          "p95_ms": 2683.537399999999
+        },
+        "recovery": {
+          "n": 2,
+          "median_ms": 797.4715,
+          "p95_ms": 1367.8316499999999
+        },
+        "decision": {
+          "n": 0,
+          "median_ms": null,
+          "p95_ms": null
+        },
+        "hold": {
+          "n": 4,
+          "median_ms": 3228.5564999999997,
+          "p95_ms": 3560.32345
+        },
+        "healthy_checkout": {
+          "n": 1,
+          "median_ms": 246.892,
+          "p95_ms": 246.892
+        },
+        "healthy_n": 1,
+        "healthy_verified": 1,
+        "plans": {
+          "NONE": 4
+        }
+      },
+      {
+        "strategy": "fixed_saga",
+        "label": "B2 Fixed saga",
+        "n": 4,
+        "verified": 4,
+        "success_rate": 1.0,
+        "success_ci95": null,
+        "ci_method": "requires at least 2 repeat clusters",
+        "completed": 1,
+        "compensated": 3,
+        "unresolved": 0,
+        "manual_rate": 0.0,
+        "manual_required": 0,
+        "consistency_rate": 1.0,
+        "unknown_final": 0,
+        "undetected": 0,
+        "fault_not_observed": 0,
+        "duplicates": 0,
+        "duplicate_observed_n": 4,
+        "refund_minor": 3999600,
+        "refund_observed_n": 4,
+        "cancelled": 3,
+        "mean_cost": 0.6095094999999999,
+        "detection": {
+          "n": 4,
+          "median_ms": 14.221,
+          "p95_ms": 2778.2509499999987
+        },
+        "recovery": {
+          "n": 4,
+          "median_ms": 1773.8965,
+          "p95_ms": 4514.388199999999
+        },
+        "decision": {
+          "n": 3,
+          "median_ms": 142.824,
+          "p95_ms": 143.3613
+        },
+        "hold": {
+          "n": 4,
+          "median_ms": 2632.3055,
+          "p95_ms": 4590.859449999999
+        },
+        "healthy_checkout": {
+          "n": 1,
+          "median_ms": 233.758,
+          "p95_ms": 233.758
+        },
+        "healthy_n": 1,
+        "healthy_verified": 1,
+        "plans": {
+          "COMPENSATE": 3,
+          "NONE": 1
+        }
+      },
+      {
+        "strategy": "proposed",
+        "label": "P DataAfterlife",
+        "n": 4,
+        "verified": 4,
+        "success_rate": 1.0,
+        "success_ci95": null,
+        "ci_method": "requires at least 2 repeat clusters",
+        "completed": 2,
+        "compensated": 2,
+        "unresolved": 0,
+        "manual_rate": 0.0,
+        "manual_required": 0,
+        "consistency_rate": 1.0,
+        "unknown_final": 0,
+        "undetected": 0,
+        "fault_not_observed": 0,
+        "duplicates": 0,
+        "duplicate_observed_n": 4,
+        "refund_minor": 999600,
+        "refund_observed_n": 4,
+        "cancelled": 2,
+        "mean_cost": 0.41055125,
+        "detection": {
+          "n": 4,
+          "median_ms": 22.3845,
+          "p95_ms": 2832.408399999999
+        },
+        "recovery": {
+          "n": 4,
+          "median_ms": 1779.8559999999998,
+          "p95_ms": 5516.311349999998
+        },
+        "decision": {
+          "n": 3,
+          "median_ms": 162.614,
+          "p95_ms": 209.9648
+        },
+        "hold": {
+          "n": 4,
+          "median_ms": 2872.3275,
+          "p95_ms": 5514.400899999999
+        },
+        "healthy_checkout": {
+          "n": 1,
+          "median_ms": 758.019,
+          "p95_ms": 758.019
+        },
+        "healthy_n": 1,
+        "healthy_verified": 1,
+        "plans": {
+          "COMPENSATE": 2,
+          "NONE": 1,
+          "RESUME_FORWARD": 1
+        }
+      }
+    ],
+    "paired": [
+      {
+        "comparator": "fixed_retry",
+        "paired_n": 4,
+        "proposed_only": 2,
+        "comparator_only": 0,
+        "delta_percentage_points": 50.0,
+        "both_verified_n": 2,
+        "median_recovery_delta_ms": -143.83100000000002
+      },
+      {
+        "comparator": "fixed_saga",
+        "paired_n": 4,
+        "proposed_only": 0,
+        "comparator_only": 0,
+        "delta_percentage_points": 0.0,
+        "both_verified_n": 4,
+        "median_recovery_delta_ms": 487.7524999999999
+      }
+    ],
+    "workload_hash": "1609c5580d6e1d4099f8097d08c51b5172e37d4fb3ce8c956f4c4da6b5fb6fff",
+    "source_hash": "7b4acfa3c6d00d2024e6b9a1854c211a3286e0c4515af505cbb0868ca8b3333d",
+    "model_version": "rf-85e5f50633cb0a9e",
+    "model_windows": 0,
+    "warnings": 0,
+    "all_arms": false,
+    "all_scenarios": false,
+    "protocol_checks_pass": true,
+    "research_configuration": false,
+    "warmup_seconds": 0,
+    "completed_batches": 3
+  },
+  "excluded_reports": 0,
+  "dataset_integrity": true,
+  "model_integrity": true,
+  "dataset": {
+    "runs": 100,
+    "row_counts": {
+      "transactions.csv": 10000,
+      "events.csv": 48638,
+      "faults.csv": 1003,
+      "probes.csv": 39695,
+      "telemetry_windows.csv": 19200
+    },
+    "dataset_hash": "7ceb77d4ec5c4d41b2e3889bba7ea59e73d352e47b53ee4a6167c9d037644651"
+  },
+  "model": {
+    "model_version": "rf-85e5f50633cb0a9e",
+    "source": "SYNTHETIC_ONLY",
+    "horizon_s": 30,
+    "heldout": {
+      "random_forest": {
+        "windows": 2880,
+        "positives": 427,
+        "prevalence": 0.1482638888888889,
+        "precision": 0.1562173458725183,
+        "recall": 0.7002341920374707,
+        "f1": 0.2554463904314396,
+        "pr_auc_average_precision": 0.193308093474325,
+        "confusion_matrix": [
+          [
+            838,
+            1615
+          ],
+          [
+            128,
+            299
+          ]
+        ],
+        "false_alerts": 1615,
+        "false_alerts_per_100_windows": 56.076388888888886,
+        "false_positive_rate": 0.6583774969425193,
+        "threshold": 0.44999999999999996,
+        "lead_time": {
+          "test_fault_onsets": 154,
+          "forecastable_onsets": 144,
+          "detected_onsets": 114,
+          "event_recall": 0.7916666666666666,
+          "median_lead_s": 25.0,
+          "mean_lead_s": 24.12280701754386
+        }
+      },
+      "error_rate_threshold": {
+        "windows": 2880,
+        "positives": 427,
+        "prevalence": 0.1482638888888889,
+        "precision": 0.17586206896551723,
+        "recall": 0.5971896955503513,
+        "f1": 0.2717101758124667,
+        "pr_auc_average_precision": 0.1582095570009393,
+        "confusion_matrix": [
+          [
+            1258,
+            1195
+          ],
+          [
+            172,
+            255
+          ]
+        ],
+        "false_alerts": 1195,
+        "false_alerts_per_100_windows": 41.49305555555556,
+        "false_positive_rate": 0.48715858132898493,
+        "threshold": 0.05,
+        "lead_time": {
+          "test_fault_onsets": 154,
+          "forecastable_onsets": 144,
+          "detected_onsets": 97,
+          "event_recall": 0.6736111111111112,
+          "median_lead_s": 25.0,
+          "mean_lead_s": 25.36082474226804
+        }
+      }
+    },
+    "model_sha256": "79306d483e56f3d65604fb47f74e82a7ba881457ab689ad7d09d1ca21b0d9cfb"
+  },
+  "scope": "LOCAL_FILE_INTEGRITY_AND_REPORT_CONSISTENCY",
+  "limitations": [
+    "Saved benchmark evidence describes the earlier run, not current database health.",
+    "Local checks cannot prove authenticity against someone who can rewrite all files.",
+    "Synthetic faults, simulated payments and an uncalibrated advisory model are not production validation."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "store-file": {"engine":"sqlite","file":"D:/data/store.sqlite"},
+  "sales": {
+    "engine":"postgresql","host":"127.0.0.1","port":5432,
+    "database":"sales","schema":"public","user":"catalog_reader","password_env":"DA_SOURCE_SALES"
+  },
+  "inventory-reporting": {
+    "engine":"mysql","host":"127.0.0.1","port":3306,
+    "database":"reporting","user":"catalog_reader","password_env":"DA_SOURCE_REPORTING"
+  }
+}
