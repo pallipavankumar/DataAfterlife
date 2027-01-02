@@ -1,0 +1,22 @@
+{
+  "dataset": "Synthetic finance; not real customer data",
+  "original": 12000,
+  "after_incident": 11000,
+  "missing": 1000,
+  "linked": 2000,
+  "broken_during": 2000,
+  "restored": 12000,
+  "broken_after": 0,
+  "exact": true,
+  "snapshot_hash": "1cd18161fd3648cfebd2b4675f24ba8c5db74395e7e6ff90d7f0ed85470447f6",
+  "recovered_hash": "1cd18161fd3648cfebd2b4675f24ba8c5db74395e7e6ff90d7f0ed85470447f6",
+  "timings_ms": {
+    "create_snapshot_ms": 507.29,
+    "read_snapshot_ms": 479.73,
+    "incident_ms": 438.94,
+    "read_incident_ms": 445.92,
+    "recovery_ms": 469.57,
+    "read_verified_ms": 590.43
+  },
+  "note": "Single local TestClient run; timings include API serialization, not browser rendering or network latency."
+}

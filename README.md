@@ -9,35 +9,36 @@ operations are distributed across independent databases. It will reconcile the f
 dependencies, assess business risk, simulate recovery plans, execute permitted actions and verify the
 final business state. The finished system must never mark an unknown outcome as successful.
 
-## Student quick start
+## Student quick start — use your own data
 
-Double-click `Run_DataAfterlife.cmd` to start the existing local database lab and
-open the home page. If the API is already running, simply open
-[DataAfterlife Home](http://127.0.0.1:8000/dashboard/#home).
+Double-click **`Run_DataAfterlife_Student.cmd`**. It starts the local FastAPI server and
+persistent SQLite recovery workspaces without Docker. Open
+[DataAfterlife Home](http://127.0.0.1:8000/dashboard/#home), choose **My data**, and
+upload CSV, Excel (.xlsx), JSON, JSON Lines or TSV. No GPU or account is needed.
+For a clean installation, Python 3.13 is recommended (the launcher installs the pinned
+Python packages if needed). The compiled dashboard is included.
 
-Start with [Recovery lab](http://127.0.0.1:8000/dashboard/#lab). Create a campus
-database, apply the controlled incident, refresh, then recover and verify the records.
-This is real transactional storage using IndexedDB in your browser; the database copy,
-independent snapshot and audit trail persist between visits in the same browser profile.
-The four PostgreSQL stores remain available for the live cross-system order workflow.
+1. Inspect data quality and confirm relationships.
+2. Select **Test a change**; preview a filtered deletion or update and its graph.
+3. Select **Open recovery lab**. The server commits real SQL tables and a separate snapshot.
+4. Create a controlled incident, inspect changed rows and broken references, then **Recover and verify**.
+5. Export the recovered table/database and evidence with matching SHA-256 fingerprints.
 
-For standalone file analysis, open `artifacts/DataAfterlife_Recovery_Workspace.html`
-in Chrome or Edge. Browser policies can restrict database storage on local file URLs;
-the localhost dashboard is the recommended entry point for persistent recovery.
+Workspaces persist on disk under `artifacts/workspaces/` and are isolated by a browser-held
+access key. Back up exported evidence before clearing browser site data. The original
+files and connected PostgreSQL stores remain unchanged. The server uses generated
+identifiers and bound values, never runs user-entered SQL, and rechecks matching records,
+relationships and risk evidence. See the [submission guide](docs/submission-guide.md)
+for reproducible demonstrations, tests, limitations and architecture.
 
-See the [student guide](docs/student-guide.md) for a five-minute demonstration.
+**Optional advanced lab:** double-click `Run_DataAfterlife.cmd` with Docker running
+to start the four PostgreSQL stores and worker for cross-system order compensation,
+approval and research features. These demo-specific business policies do not apply
+automatically to arbitrary uploaded data.
 
-## Analyze files from any domain
-
-Open `artifacts/DataAfterlife_Recovery_Workspace.html` offline or select
-[My data](http://127.0.0.1:8000/dashboard/#datasets) in the running dashboard.
-Load CSV, Excel (.xlsx) or JSON tables to inspect quality, map dependencies,
-simulate SQL impact and recover missing records from a backup. This workspace
-processes files in the browser and exports separate copies. From the guided change
-preview, select **Open recovery lab** to create a persistent database copy and
-perform an actual deletion or update followed by verified recovery. The original
-file is never overwritten. Only confirmed relationships are checked.
-See the [file guide and three demonstrations](docs/analyze-data.md).
+**Offline practice:** open `artifacts/DataAfterlife_Recovery_Workspace.html` in Chrome or
+Edge. Unlike the server mode, offline recovery stores its database in IndexedDB.
+The [file guide](docs/analyze-data.md) explains supported inputs and three demonstrations.
 
 ## Recovery approvals
 

@@ -21,6 +21,8 @@ import {Faculty} from './faculty.jsx';
 import {StudentHome,StudentShell} from './Student.jsx';
 import {StudentDemo} from './StudentDemo.jsx';
 import {RecoveryLab} from './RecoveryLab.jsx';
+import {enableServerRecovery} from './recoveryLab.js';
+enableServerRecovery();
 
 function Connect({close,onToken}){
  const [value,setValue]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(null);
@@ -30,7 +32,8 @@ function Connect({close,onToken}){
 function App(){
  const [route,setRoute]=useState(()=>routeHash(location.hash)),[session,setSession]=useState({}),[connect,setConnect]=useState(false),[checkout,setCheckout]=useState(false);
  const [demoDone,setDemoDone]=useState({}),[demoTab,setDemoTab]=useState('walk');
- const health=useApi('/health/ready',{interval:6500,allow503:true});
+ const health=useApi('/health/ready',{interval:15000,allow503:true});
+ const server=useApi('/health/live',{interval:10000});
  useEffect(()=>{const handler=()=>{setRoute(routeHash(location.hash));window.scrollTo({top:0})};window.addEventListener('hashchange',handler);return()=>window.removeEventListener('hashchange',handler)},[]);
  const onConnect=()=>setConnect(true),onCheckout=()=>setCheckout(true);
  const {actor,role,token=''}=session;
@@ -38,7 +41,7 @@ function App(){
  const props={id:route.id,role,actor,token,onConnect,onCheckout,health,demoDone,setDemoDone,demoTab,setDemoTab};
  const View={overview:Overview,approvals:Approvals,schema:SchemaExplorer,sql:SqlImpact,dependencies:Explorer,sagas:Sagas,incidents:Incidents,faults:FaultLab,predictions:Predictions,research:Research,audit:Audit,faculty:route.id==='live'?Faculty:StudentDemo,home:StudentHome,lab:RecoveryLab}[route.page]||StudentHome;
  return <>
-   <StudentShell page={route.page} live health={health} allowed={allowed} actor={token?actor:null} onConnect={onConnect} onSignOut={()=>{setSession({});setCheckout(false)}}>
+   <StudentShell page={route.page} live health={health} server={server} allowed={allowed} actor={token?actor:null} onConnect={onConnect} onSignOut={()=>{setSession({});setCheckout(false)}}>
      <div hidden={route.page!=='datasets'}><Datasets/></div>
      {route.page!=='datasets'&&(allowed(route.page)?<View key={route.page+'-'+(route.id||'')+'-'+actor} live {...props}/>:<div className="notice warn">This workspace requires a different role. <a href="#approvals">Open approvals</a></div>)}
    </StudentShell>

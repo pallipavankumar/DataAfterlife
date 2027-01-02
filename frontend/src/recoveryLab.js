@@ -83,7 +83,7 @@ export function planLab(catalog,rows,sql,label='Imported dataset'){
   check(positions.length===changes.length,'The preview no longer matches the input.');
   const tables=catalog.tables.map(t=>({name:t.name,names:t.columns.map(c=>c.name),rows:rows[t.name]}));
   validateSize(tables);
-  return {label,tables,target:stmt.target,operation:stmt.operation,positions,patch:Object.fromEntries(stmt.assignments.map(a=>[a.name,a.value])),sql,
+  return {label,tables,target:stmt.target,operation:stmt.operation,positions,filters:stmt.filters,keys:Object.fromEntries(catalog.tables.filter(t=>t.primary_key.length).map(t=>[t.name,t.primary_key[0]])),patch:Object.fromEntries(stmt.assignments.map(a=>[a.name,a.value])),sql,
     risk:result.level,score:result.score,linked:result.related,blockers:result.blockers,
     links:catalog.edges.filter(e=>!e.external).map(({source,target,columns,target_columns})=>({source,target,columns,target_columns})),graph:{counts:result.counts,edges:result.edges}};
 }
@@ -98,7 +98,7 @@ export function campusPlan(){
   return planLab(catalogFor(tables,profiles,suggestLinks(tables,profiles),new Map(tables.map(t=>[t.name,profiles.get(t.name).suggestion]))),Object.fromEntries(tables.map(t=>[t.name,t.rows])),"DELETE FROM students WHERE student_id = 'S01';",'Campus recovery');
 }
 
-export async function createLab(plan){
+async function createLabLocal(plan){
   // Stored at this browser's origin. A committed snapshot is made before any incident.
   const id=crypto.randomUUID();
   const {tables,...info}=plan;
@@ -113,8 +113,8 @@ export async function createLab(plan){
   return id;
 }
 
-export async function listLabs(){return transaction('readonly',async s=>(await request(s.runs.getAll())).sort((a,b)=>b.created.localeCompare(a.created)))}
-export async function loadLab(id){
+async function listLabsLocal(){return transaction('readonly',async s=>(await request(s.runs.getAll())).sort((a,b)=>b.created.localeCompare(a.created)))}
+async function loadLabLocal(id){
   return transaction('readonly',async s=>{
     const meta=await request(s.runs.get(id));check(meta,'Recovery workspace not found in this browser.');
     const [records,snapshot]=await Promise.all([rowsFor(s.records,id),rowsFor(s.snapshots,id)]);
@@ -124,7 +124,7 @@ export async function loadLab(id){
 
 // Single transaction: verify the saved copy, actually delete/update records,
 // then store the incident and its observed before/after difference atomically.
-export async function applyIncident(id){
+async function applyIncidentLocal(id){
   return transaction('readwrite',async s=>{
     const meta=await request(s.runs.get(id));check(meta?.status==='READY','This incident has already been applied or the workspace is missing. Refresh the page.');
     const [current,snapshot]=await Promise.all([rowsFor(s.records,id),rowsFor(s.snapshots,id)]);
@@ -148,7 +148,7 @@ export async function applyIncident(id){
 
 // Restore only missing or modified records. Verify the entire saved snapshot
 // before commit, not merely a projected count or a UI state.
-export async function recoverLab(id){
+async function recoverLabLocal(id){
   return transaction('readwrite',async s=>{
     const meta=await request(s.runs.get(id));check(meta?.status==='INCIDENT','There is no open incident to recover.');
     const [current,snapshot]=await Promise.all([rowsFor(s.records,id),rowsFor(s.snapshots,id)]);
@@ -164,10 +164,47 @@ export async function recoverLab(id){
   });
 }
 
-export async function removeLab(id){
+async function removeLabLocal(id){
   return transaction('readwrite',async s=>{
     const meta=await request(s.runs.get(id));check(meta,'Workspace not found.');
     for(const store of [s.records,s.snapshots])for(const key of await request(store.index('run').getAllKeys(id)))store.delete(key);
     s.runs.delete(id);
   });
 }
+
+// Live dashboard uses the persistent server database; offline mode is explicit.
+let serverMode=false;
+export function enableServerRecovery(){serverMode=true}
+export function isServerRecovery(){return serverMode}
+const serverId=id=>typeof id==='string'&&id.startsWith('srv-');
+function workspaceKey(){
+  const name='dataafterlife-workspace-key-v1';
+  let key=localStorage.getItem(name);
+  if(!/^[0-9a-f]{64}$/.test(key||'')){
+    key=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
+    localStorage.setItem(name,key);
+  }
+  return key;
+}
+async function serverRequest(path='',method='GET',body){
+  let response;
+  try{response=await fetch('/api/v1/workspaces'+path,{method,cache:'no-store',headers:{'X-Workspace-Key':workspaceKey(),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})})}
+  catch{throw Error('The local recovery server is unavailable. Start DataAfterlife and retry.')}
+  const result=await response.json().catch(()=>null);
+  if(!response.ok)throw Error(typeof result?.detail==='string'?result.detail:'Recovery server returned an error ('+response.status+').');
+  return result;
+}
+const decorate=meta=>({...meta,id:'srv-'+meta.id});
+export async function createLab(plan){return serverMode?'srv-'+(await serverRequest('','POST',plan)).id:createLabLocal(plan)}
+export async function listLabs(){
+  if(!serverMode)return listLabsLocal();
+  const [remote,local]=await Promise.all([serverRequest(),listLabsLocal().catch(()=>[])]);
+  return [...remote.map(decorate),...local.map(r=>({...r,storage:'IndexedDB'}))].sort((a,b)=>b.created.localeCompare(a.created));
+}
+export async function loadLab(id){
+  if(!serverId(id))return loadLabLocal(id);
+  const data=await serverRequest('/'+id.slice(4));return {...data,meta:decorate(data.meta)};
+}
+export async function applyIncident(id){return serverId(id)?serverRequest('/'+id.slice(4)+'/incident','POST'):applyIncidentLocal(id)}
+export async function recoverLab(id){return serverId(id)?serverRequest('/'+id.slice(4)+'/recover','POST'):recoverLabLocal(id)}
+export async function removeLab(id){return serverId(id)?serverRequest('/'+id.slice(4),'DELETE'):removeLabLocal(id)}

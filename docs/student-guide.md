@@ -2,16 +2,16 @@
 
 ## Open the project
 
-- Live project: double-click `Run_DataAfterlife.cmd` in the project folder, or run the established setup/start commands in README. Open http://127.0.0.1:8000/dashboard/#home. Leave the server window open.
+- Student project: double-click `Run_DataAfterlife_Student.cmd` in the project folder (no Docker). For the optional four-store PostgreSQL demonstration use `Run_DataAfterlife.cmd`. Open http://127.0.0.1:8000/dashboard/#home. Leave the server window open.
 - Offline workspace: double-click `artifacts/DataAfterlife_Recovery_Workspace.html` in a modern Chrome or Edge browser. It contains Home, My data, Recovery lab and examples. The live database button needs the server. Browser policies may restrict local database storage in standalone HTML; use the localhost dashboard for the verified recovery lab.
 
 ## Working recovery lab (recommended first demonstration)
 
-1. Open **Recovery lab** → **Create campus database**. A local IndexedDB transaction commits eight records in three tables and an independent snapshot. No changes to PostgreSQL or original files.
+1. Open **Recovery lab** → **Create campus database**. The local API commits eight records in three actual SQLite tables and an independent snapshot (offline HTML uses IndexedDB instead). No changes to PostgreSQL or original files.
 2. Inspect the dependency graph. Deleting student S01 affects two enrolments and indirectly two result records. Confirm **Create controlled incident**. The lab intentionally permits the modeled fault inside its isolated database only.
 3. Observe seven current records, one missing record, two broken references and the changed actual student table. Refresh the page: the incident is still open.
 4. Click **Recover and verify**. The database restores missing or modified records from the snapshot, verifies every record and value in the same transaction, and records the audit trail. Eight records and zero broken references are restored for this clean campus example.
-5. Export evidence, the current table (CSV where possible), or the full database (JSON). Use **Saved workspaces** to reopen the lab in the same browser profile. Browser storage is not a permanent backup; clearing site data deletes the workspace, so export important data first. Up to 20 saved workspaces are supported.
+5. Export evidence, the current table (CSV where possible), or the full database (JSON). Use **Saved workspaces** to reopen the lab in the same browser profile. The server stores workspaces on disk; clearing browser site data loses the access key, so export important data first. Offline IndexedDB data is removed if browser site storage is cleared. Up to 20 saved workspaces are supported.
 
 For a real file, upload it in **My data**, confirm any relationships, choose **Test a change**, run the guided preview, and click **Open recovery lab**. The lab uses internal record identities, so exact duplicate rows are retained separately. Recovery restores the snapshot state, including any pre-existing data quality problems; it does not invent missing values, infer undeclared constraints, or recover records lost before the snapshot.
 

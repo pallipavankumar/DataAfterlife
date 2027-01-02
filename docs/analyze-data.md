@@ -2,7 +2,7 @@
 
 Open `artifacts/DataAfterlife_Student.html` in a current Chrome or Edge browser and choose **My data**. It works offline with no Docker, login or server. If you run the full dashboard, select [My data](http://127.0.0.1:8000/dashboard/#datasets).
 
-Choose files or drag them onto the page. Select related tables together. The file contents stay in the browser tab. Clear, Replace files or reloading discards the current analysis. Moving between navigation pages in the student workspace keeps it in memory. Export results first and handle the downloads as private data.
+Choose files or drag them onto the page. Select related tables together. The file contents stay in the browser tab during inspection. Choosing Open recovery lab on the running dashboard sends the selected dataset to your own local SQLite server; nothing is sent to a remote service. Clear, Replace files or reloading discards the current analysis. Moving between navigation pages in the student workspace keeps it in memory. Export results first and handle the downloads as private data.
 
 ## Three short demonstrations
 
@@ -12,7 +12,7 @@ The landing page offers three files from `datasets/file-examples`. Click a filen
 | --- | --- | --- |
 | Students.csv | Click the missing cells warning. Then select **Recover records** and **Use sample backup**. | Kiran has a blank mark. Student 104 is missing, 102 changed, 103 is new and 101 is unchanged. The recovered copy has four records and keeps 102's current mark unless you opt to revert edits. |
 | Weather.xlsx | Open **Dependencies** and examine the known example link from Readings to Stations. Select Readings on the graph. | Three readings match. Record 4 references station 0007, absent from Stations. The third reading lacks a temperature. |
-| Library.json | Select books, open **Test a change** and preview the proposed deletion of B001. The known example links are already mapped. | The graph shows one matched book, one linked loan and one linked return. Removing the book would break a loan reference. No SQL runs. |
+| Library.json | Select books, open **Test a change** and preview the proposed deletion of B001. The known example links are already mapped. | The graph shows one matched book, one linked loan and one linked return. Removing the book would break a loan reference. The preview does not execute SQL. Open the recovery lab to apply a real isolated database incident. |
 
 ## Preparing your own files
 
@@ -30,6 +30,8 @@ The landing page offers three files from `datasets/file-examples`. Click a filen
 **Dependencies** suggests links based on key names and overlap. Confirm a link only when the columns mean the same thing. You can map other columns manually. Each parent key must be unique and complete. Matching uses exact text representations and skips blank child references. A graph edge describes the mapping you confirmed. Each table's unmatched count covers its outgoing links.
 
 **Test a change** provides a guided form or SQL editor and simulates a single UPDATE or DELETE on the original rows and traces confirmed relationships. Numeric comparisons use numeric literals and text comparisons use quotes. Use IS NULL for blanks. The score is a review aid. It cannot infer your organization's policies, missing tables, triggers or cascading actions. Review any pre-existing unmatched counts.
+
+**Open recovery lab** saves real relational tables and a committed snapshot on disk when the server is running. Apply the planned change to the copy, verify observed missing or changed rows, and recover from the snapshot with an exact SHA-256 check. The offline version uses browser IndexedDB instead.
 
 **Recover records** compares the selected table with an earlier copy. Select the same stable, unique identifier in both versions and keep column names identical. Prefer the same format because non-key values are compared exactly, including types. Review deletions before exporting. The recovered JSON or CSV adds all missing records and preserves additions. JSON preserves exact value types, while CSV neutralizes formula-looking values and spreadsheet apps may reformat identifiers. The optional checkbox reverts all changed records. It cannot reconstruct a lost value without evidence. Exports contain records, without workbook styling or formulas. No original or connected database is modified.
 

@@ -2,7 +2,7 @@ import React,{useEffect,useState} from 'react';
 import {ArrowRight,Database,Download,History,ShieldCheck,TriangleAlert,RefreshCw,Trash2} from 'lucide-react';
 import {Button,Panel,PageHeading,ErrorLine,Status,Table,Pager,Modal} from './ui.jsx';
 import {go,exportJson,fmtNum,fmtTime} from './api.js';
-import {campusPlan,createLab,listLabs,loadLab,applyIncident,recoverLab,removeLab} from './recoveryLab.js';
+import {campusPlan,createLab,listLabs,loadLab,applyIncident,recoverLab,removeLab,isServerRecovery} from './recoveryLab.js';
 import {ImpactMap} from './SqlImpact.jsx';
 import {asCsv} from './guided.js';
 import './recovery-lab.css';
@@ -24,22 +24,22 @@ export function RecoveryLab({id}){
   const meta=data?.meta;
   const incident=meta?.status==='INCIDENT',recovered=meta?.status==='RECOVERED';
   const saved=meta&&meta.id===id&&!loading;
-  const report=()=>exportJson({format:'dataafterlife-recovery-lab-v1',database:'IndexedDB',...meta,observed:data.diff,references:data.references},'recovery-evidence.json');
+  const report=()=>exportJson({format:'dataafterlife-recovery-lab-v1',database:meta.storage||'IndexedDB',...meta,observed:data.diff,references:data.references},'recovery-evidence.json');
   return <div className="recovery-lab">
     <PageHeading title="Recovery lab" description="Create a real database copy, introduce a controlled incident, then recover and verify its records." actions={id?<a className="btn da-btn secondary" href="#lab"><History size={16}/> Saved workspaces</a>:null}/>
-    <div className="lab-privacy"><Database size={19}/><div><strong>Isolated local database</strong><span>Records and snapshots persist in your browser using IndexedDB. Original files and live PostgreSQL stores are not changed. No sign-in needed.</span></div></div>
+    <div className="lab-privacy"><Database size={19}/><div><strong>{(meta?meta.storage==='SQLite':isServerRecovery())?'Persistent SQLite database':'Offline browser database'}</strong><span>{(meta?meta.storage==='SQLite':isServerRecovery())?'Records and snapshots are stored on this computer by the local server.':'Records and snapshots persist in this browser using IndexedDB.'} Original files and live PostgreSQL stores are not changed. No sign-in needed.</span></div></div>
     <ErrorLine error={error}/>
     {loading?<div className="panel muted">Reading saved workspaces…</div>:!id?<>
       <div className="lab-entry">
-        <Panel title="Start a campus recovery" subtitle="Three related tables, eight records. Delete one student to see how a real missing record creates broken references.">
-          <Button kind="primary" icon={Database} disabled={busy} onClick={start}>{busy?'Creating database…':'Create campus database'}</Button>
-        </Panel>
         <Panel title="Use your own dataset" subtitle="Upload CSV, Excel or JSON. Confirm relationships, select a deletion or update, then open the recovery lab from its impact preview.">
-          <a className="btn da-btn secondary" href="#datasets">Upload and analyze data <ArrowRight size={16}/></a>
+          <a className="btn da-btn primary" href="#datasets">Upload and analyze data <ArrowRight size={16}/></a>
+        </Panel>
+        <Panel title="Try a campus example" subtitle="Three related tables, eight records. Delete one student to see how a real missing record creates broken references.">
+          <Button kind="secondary" icon={Database} disabled={busy} onClick={start}>{busy?'Creating database.':'Create campus database'}</Button>
         </Panel>
       </div>
-      <Panel title="Saved workspaces" subtitle="Reopen a database copy, even after refreshing the browser.">
-        {runs.length?<div className="lab-list">{runs.map(r=><a href={'#lab/'+r.id} key={r.id}><div><strong>{r.label}</strong><small>{nameOf(r)} · {r.target} · {fmtTime(r.created)}</small></div><Status value={status(r.status)}>{labels[r.status]}</Status><ArrowRight size={16}/></a>)}</div>:<p className="muted mb-0">No saved workspaces yet. Create a campus database or import your own.</p>}
+      <Panel title="Saved workspaces" subtitle="Reopen a saved database and continue where you left off.">
+        {runs.length?<div className="lab-list">{runs.map(r=><a href={'#lab/'+r.id} key={r.id}><div><strong>{r.label}</strong><small>{r.storage||'IndexedDB'} · {nameOf(r)} · {r.target} · {fmtTime(r.created)}</small></div><Status value={status(r.status)}>{labels[r.status]}</Status><ArrowRight size={16}/></a>)}</div>:<p className="muted mb-0">No saved workspaces yet. Create a campus database or import your own.</p>}
       </Panel>
     </>:saved?<>
       <div className="lab-title"><div><h2>{meta.label}</h2><span className="muted">{meta.tables.length} tables · {meta.original} original records</span></div><Status value={status(meta.status)}>{labels[meta.status]}</Status></div>
@@ -59,13 +59,14 @@ export function RecoveryLab({id}){
         </Table>:<p className="muted">No confirmed cross-table relationships were supplied.</p>}
       </Panel>
       <StoredRecords key={id} data={data}/>
+      {meta.snapshotHash&&<Panel title="Integrity evidence" subtitle="The SHA-256 hash represents all saved record identities and values."><div className="lab-integrity"><small>Original snapshot</small><code style={{overflowWrap:'anywhere'}}>{meta.snapshotHash}</code>{meta.recoveryHash&&<><small>Recovered database</small><code style={{overflowWrap:'anywhere'}}>{meta.recoveryHash}</code><Status value="VERIFIED">Identical SHA-256</Status></>}</div></Panel>}
       <Panel title="Database audit trail" action={<Button icon={Download} onClick={report}>Export evidence</Button>}>
         <div className="lab-audit">{meta.audit.map((a,i)=><div key={i}><span className="lab-audit-dot"/><div><strong>{a.event==='SNAPSHOT'?'Snapshot committed':a.event==='INCIDENT'?'Incident committed':a.event==='RECOVERY'?'Recovery committed':'Verified'}</strong><p>{a.message}</p><small>{fmtTime(a.at)}</small></div></div>)}</div>
       </Panel>
       <div className="lab-footer"><Button icon={RefreshCw} disabled={busy} onClick={()=>setRefresh(n=>n+1)}>Read database again</Button><Button icon={Trash2} disabled={busy} onClick={()=>setConfirm('remove')}>Remove workspace</Button></div>
     </>:null}
     {confirm&&<Modal title={confirm==='incident'?'Create this controlled incident?':'Remove this saved workspace?'} onClose={()=>setConfirm('')}>
-      <p>{confirm==='incident'?`This will actually ${nameOf(meta).toLowerCase()} ${meta.positions.length} matching record(s) in your isolated database copy. The saved snapshot remains available for recovery.`:'This deletes this lab copy, its snapshot and audit history from this browser. Original files and PostgreSQL are unaffected. Export the evidence first if you need it.'}</p>
+      <p>{confirm==='incident'?`This will actually ${nameOf(meta).toLowerCase()} ${meta.positions.length} matching record(s) in your isolated database copy. The saved snapshot remains available for recovery.`:'This deletes this lab copy, its snapshot and audit history from local storage. Original files and PostgreSQL are unaffected. Export the evidence first if you need it.'}</p>
       <div className="modal-actions"><Button onClick={()=>setConfirm('')}>Cancel</Button><Button kind="primary" disabled={busy} onClick={()=>action(confirm==='incident'?()=>applyIncident(id):async()=>{await removeLab(id);go('lab')})}>{confirm==='incident'?'Confirm and apply':'Remove saved copy'}</Button></div>
     </Modal>}
   </div>

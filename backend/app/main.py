@@ -36,9 +36,11 @@ from app.experiments.reports import list_reports, read_report, RESULTS_DIR
 from app.release import release_evidence
 from app.insights import replay, watch, rehearse
 from app.discovery import source_list, discover, DiscoveryError
+from app.workspaces import router as workspace_router
+from pathlib import Path
 
 
-def create_app(settings=None, engines=None) -> FastAPI:
+def create_app(settings=None, engines=None, workspace_dir=None) -> FastAPI:
     settings = settings or load_settings()
     engines = engines or make_engines(settings)
     coordinator = Coordinator(engines)
@@ -51,6 +53,8 @@ def create_app(settings=None, engines=None) -> FastAPI:
     api = FastAPI(title="DataAfterlife", version=__version__,
                   description="Phase 10 - evidence-driven recovery, predictive warning, experiments and faculty demonstration.",
                   lifespan=lifespan)
+
+    api.include_router(workspace_router(Path(workspace_dir) if workspace_dir is not None else ROOT / "artifacts" / "workspaces"))
 
     @api.get("/")
     def root():
